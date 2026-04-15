@@ -21,10 +21,10 @@ export default {
       camera: null,
       renderer: null,
       earth: null,
-      clouds: null,
       animationId: null,
       rotationSpeed: 0.001,
-      isInitialized: false
+      isInitialized: false,
+      resizeObserver: null
     };
   },
   watch: {
@@ -35,8 +35,10 @@ export default {
     }
   },
   mounted() {
-    this.init();
-    this.animate();
+    this.$nextTick(() => {
+      this.init();
+      this.animate();
+    });
   },
   beforeUnmount() {
     this.dispose();
@@ -46,9 +48,17 @@ export default {
       const container = this.$refs.container;
       const canvas = this.$refs.canvas;
       
+      if (!container || !canvas) {
+        console.error('Container or canvas not found');
+        return;
+      }
+      
+      const width = container.clientWidth || window.innerWidth;
+      const height = container.clientHeight || window.innerHeight;
+      
       this.scene = new THREE.Scene();
       
-      const aspect = container.clientWidth / container.clientHeight;
+      const aspect = width / height;
       this.camera = new THREE.PerspectiveCamera(45, aspect, 0.1, 1000);
       this.camera.position.z = 3.5;
       
@@ -57,16 +67,31 @@ export default {
         antialias: true,
         alpha: true
       });
-      this.renderer.setSize(container.clientWidth, container.clientHeight);
+      this.renderer.setSize(width, height);
       this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      this.renderer.setClearColor(0x000000, 0);
       
       this.createEarth();
       this.createLights();
       this.createStars();
       
-      window.addEventListener('resize', this.onWindowResize);
+      this.setupResizeObserver();
       
       this.isInitialized = true;
+    },
+    
+    setupResizeObserver() {
+      const container = this.$refs.container;
+      if (!container) return;
+      
+      if (typeof ResizeObserver !== 'undefined') {
+        this.resizeObserver = new ResizeObserver(() => {
+          this.onWindowResize();
+        });
+        this.resizeObserver.observe(container);
+      } else {
+        window.addEventListener('resize', this.onWindowResize);
+      }
     },
     
     createEarth() {
@@ -489,9 +514,12 @@ export default {
       const container = this.$refs.container;
       if (!container || !this.camera || !this.renderer) return;
       
-      this.camera.aspect = container.clientWidth / container.clientHeight;
+      const width = container.clientWidth || window.innerWidth;
+      const height = container.clientHeight || window.innerHeight;
+      
+      this.camera.aspect = width / height;
       this.camera.updateProjectionMatrix();
-      this.renderer.setSize(container.clientWidth, container.clientHeight);
+      this.renderer.setSize(width, height);
     },
     
     dispose() {
@@ -499,7 +527,11 @@ export default {
         cancelAnimationFrame(this.animationId);
       }
       
-      window.removeEventListener('resize', this.onWindowResize);
+      if (this.resizeObserver) {
+        this.resizeObserver.disconnect();
+      } else {
+        window.removeEventListener('resize', this.onWindowResize);
+      }
       
       if (this.renderer) {
         this.renderer.dispose();
@@ -513,9 +545,12 @@ export default {
 .earth-container {
   width: 100%;
   height: 100%;
+  min-height: 100vh;
   position: absolute;
   top: 0;
   left: 0;
+  right: 0;
+  bottom: 0;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -524,9 +559,8 @@ export default {
 }
 
 .earth-canvas {
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
 }
 </style>
