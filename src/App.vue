@@ -1,81 +1,91 @@
 <template>
-  <find-place v-if='!placeFound' @loaded='onGridLoaded'></find-place>
-  <div id="app">
-    <div v-if='placeFound'>
-      <div class='controls'>
-        <a href="#" class='print-button' @click.prevent='toggleSettings'>Customize...</a>
-        <a href="#" class='try-another' @click.prevent='startOver'>Try another city</a>
-      </div>
-      <div v-if='showSettings' class='print-window'>
-        <h3>Display</h3>
-        <div class='row'>
-          <div class='col'>Colors</div>
-          <div class='col colors c-2'>
-            <div v-for='layer in layers' :key='layer.name' class='color-container'>
-              <color-picker v-model='layer.color' @change='layer.changeColor'></color-picker>
-              <div class='color-label'>{{layer.name}}</div>
+  <div class="app-wrapper">
+    <div class="search-header">
+      <find-place v-if='!placeFound' @loaded='onGridLoaded'></find-place>
+    </div>
+    
+    <div class="earth-section" v-if='!placeFound'>
+      <earth-3d :visible="!placeFound"></earth-3d>
+    </div>
+    
+    <div id="app">
+      <div v-if='placeFound'>
+        <div class='controls'>
+          <a href="#" class='print-button' @click.prevent='toggleSettings'>Customize...</a>
+          <a href="#" class='try-another' @click.prevent='startOver'>Try another city</a>
+        </div>
+        <div v-if='showSettings' class='print-window'>
+          <h3>Display</h3>
+          <div class='row'>
+            <div class='col'>Colors</div>
+            <div class='col colors c-2'>
+              <div v-for='layer in layers' :key='layer.name' class='color-container'>
+                <color-picker v-model='layer.color' @change='layer.changeColor'></color-picker>
+                <div class='color-label'>{{layer.name}}</div>
+              </div>
             </div>
           </div>
-        </div>
 
-        <h3>Export</h3>
-        <div class='row'>
-          <a href='#' @click.prevent='zazzleMugPrint()' class='col'>Onto a mug</a> 
-          <span class='col c-2'>
-            Print what you see onto a mug. <br/>Get a unique gift of your favorite city.
-          </span>
-        </div>
-        <div class='preview-actions message' v-if='zazzleLink || generatingPreview'>
-            <div v-if='zazzleLink' class='padded popup-help'>
-              If your browser has blocked the new window, <br/>please <a :href='zazzleLink' target='_blank'>click here</a>
-              to open it.
-            </div>
-            <div v-if='generatingPreview' class='loading-container'>
-              <loading-icon></loading-icon>
-              Generating preview url...
-            </div>
-        </div>
-        <div class='row'>
-          <a href='#'  @click.prevent='toPNGFile' class='col'>As an image (.png)</a> 
-          <span class='col c-2'>
-            Save the current screen as a raster image.
-          </span>
-        </div>
-        
-        <div class='row'>
-          <a href='#'  @click.prevent='toSVGFile' class='col'>As a vector (.svg)</a> 
-          <span class='col c-2'>
-            Save the current screen as a vector image.
-          </span>
-        </div>
-        <div v-if='false' class='row'>
-          <a href='#' @click.prevent='toProtobuf' class='col'>To a .PBF file</a> 
-          <span class='col c-2'>
-            Save the current data as a protobuf message. For developer use only.
-          </span>
-        </div>
+          <h3>Export</h3>
+          <div class='row'>
+            <a href='#' @click.prevent='zazzleMugPrint()' class='col'>Onto a mug</a> 
+            <span class='col c-2'>
+              Print what you see onto a mug. <br/>Get a unique gift of your favorite city.
+            </span>
+          </div>
+          <div class='preview-actions message' v-if='zazzleLink || generatingPreview'>
+              <div v-if='zazzleLink' class='padded popup-help'>
+                If your browser has blocked the new window, <br/>please <a :href='zazzleLink' target='_blank'>click here</a>
+                to open it.
+              </div>
+              <div v-if='generatingPreview' class='loading-container'>
+                <loading-icon></loading-icon>
+                Generating preview url...
+              </div>
+          </div>
+          <div class='row'>
+            <a href='#'  @click.prevent='toPNGFile' class='col'>As an image (.png)</a> 
+            <span class='col c-2'>
+              Save the current screen as a raster image.
+            </span>
+          </div>
+          
+          <div class='row'>
+            <a href='#'  @click.prevent='toSVGFile' class='col'>As a vector (.svg)</a> 
+            <span class='col c-2'>
+              Save the current screen as a vector image.
+            </span>
+          </div>
+          <div v-if='false' class='row'>
+            <a href='#' @click.prevent='toProtobuf' class='col'>To a .PBF file</a> 
+            <span class='col c-2'>
+              Save the current data as a protobuf message. For developer use only.
+            </span>
+          </div>
 
-        <h3>About</h3>
-        <div>
-          <p>This website was created by <a href='https://twitter.com/anvaka' target='_blank'>@anvaka</a>.
-          It downloads roads from OpenStreetMap and renders them with WebGL.
-          </p>
-          <p>
-           You can find the entire <a href='https://github.com/anvaka/city-roads'>source code here</a>. 
-           If you love this website you can also <a href='https://www.paypal.com/paypalme2/anvakos/3'>buy me a coffee</a> or 
-           <a href='https://www.patreon.com/anvaka'>support me on Patreon</a>, but you don't have to.
-          </p>
+          <h3>About</h3>
+          <div>
+            <p>This website was created by <a href='https://twitter.com/anvaka' target='_blank'>@anvaka</a>.
+            It downloads roads from OpenStreetMap and renders them with WebGL.
+            </p>
+            <p>
+             You can find the entire <a href='https://github.com/anvaka/city-roads'>source code here</a>. 
+             If you love this website you can also <a href='https://www.paypal.com/paypalme2/anvakos/3'>buy me a coffee</a> or 
+             <a href='https://www.patreon.com/anvaka'>support me on Patreon</a>, but you don't have to.
+            </p>
+          </div>
         </div>
       </div>
     </div>
-  </div>
 
-  <editable-label v-if='placeFound' v-model='name' class='city-name' :printable='true' :style='{color: labelColorRGBA}' :overlay-manager='overlayManager'></editable-label>
-  <div v-if='placeFound' class='license printable can-drag' :style='{color: labelColorRGBA}'>data <a href='https://www.openstreetmap.org/about/' target="_blank" :style='{color: labelColorRGBA}'>© OpenStreetMap</a></div>
+    <editable-label v-if='placeFound' v-model='name' class='city-name' :printable='true' :style='{color: labelColorRGBA}' :overlay-manager='overlayManager'></editable-label>
+    <div v-if='placeFound' class='license printable can-drag' :style='{color: labelColorRGBA}'>data <a href='https://www.openstreetmap.org/about/' target="_blank" :style='{color: labelColorRGBA}'>© OpenStreetMap</a></div>
+  </div>
 </template>
 
 <script>
 import FindPlace from './components/FindPlace.vue';
+import Earth3D from './components/Earth3D.vue';
 import LoadingIcon from './components/LoadingIcon.vue';
 import EditableLabel from './components/EditableLabel.vue';
 import ColorPicker from './components/ColorPicker.vue';
@@ -102,6 +112,7 @@ export default {
   name: 'App',
   components: {
     FindPlace,
+    Earth3D,
     LoadingIcon,
     EditableLabel,
     ColorPicker
@@ -204,7 +215,6 @@ export default {
     },
 
     updateLayers() {
-      // TODO: This method likely doesn't belong here
       let newLayers = [];
       let lastLayer = 0;
       let renderer = this.scene.getRenderer();
@@ -246,7 +256,6 @@ export default {
       this.backgroundColor = newBackground.toRgb();
       this.updateLayers()
     },
-    // TODO: I need two background methods?
     updateBackground() {
       this.setBackgroundColor(this.backgroundColor)
       this.zazzleLink = null;
@@ -296,6 +305,36 @@ function recordOpenClick(link) {
 
 <style lang='stylus'>
 @import('./vars.styl');
+
+.app-wrapper {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+}
+
+.search-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.earth-section {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+}
 
 #app {
   margin: 8px;
@@ -499,6 +538,10 @@ a:focus {
   .license  {
     right: 8px;
     bottom: 8px;
+  }
+  
+  .search-header {
+    padding: 8px;
   }
 }
 

@@ -1,6 +1,6 @@
 <template>
-<div class='find-place' :class='{centered: boxInTheMiddle }'>
-  <div v-if='boxInTheMiddle'>
+<div class='find-place'>
+  <div class='header-section'>
     <h3 class='site-header'>city roads</h3>
     <p class='description'>This website renders every single road within a city</p>
   </div>
@@ -99,7 +99,6 @@ export default {
       loading: null,
       lastCancel: null,
       suggestionsLoaded: false,
-      boxInTheMiddle: true,
       stillLoading: 0,
       error: null,
       hideInput: false,
@@ -112,7 +111,6 @@ export default {
   },
   watch: {
     enteredInput() {
-      // As soon as they change it, we need not to download:
       this.mainActionText = FIND_TEXT;
       this.showWarning = false;
       this.hideInput = false;
@@ -149,24 +147,13 @@ export default {
         .then(suggestions => {
           this.loading = null;
           this.hideInput = suggestions && suggestions.length;
-          if (this.boxInTheMiddle) {
-            // let animation that moves input box proceed a bit
-            this.boxInTheMiddle = false; // This triggers transition
-            // wait for it and then set the suggestions:
-            setTimeout(() => {
-              this.suggestionsLoaded = true;
-              this.suggestions = suggestions;
-            }, 50)
-          } else {
-              this.suggestionsLoaded = true;
-              this.suggestions = suggestions; 
-          }
+          this.suggestionsLoaded = true;
+          this.suggestions = suggestions;
         });
     },
 
     isServerError(error) {
       if (!error) return false;
-      // These are transient server issues, not bugs in our code
       return error.allServersFailed ||
              error.invalidResponse ||
              error.statusError ||
@@ -211,13 +198,11 @@ export default {
       if (appState.isCacheEnabled() && suggestion.areaId) {
         this.checkCache(suggestion)
           .catch(error => {
-            if (error.cancelled) return; // no need to do anything. They've cancelled
+            if (error.cancelled) return;
 
-            // No Cache - fallback
             return this.useOSM(suggestion);
           });
       } else {
-        // we don't have cache for nodes yet.
         this.useOSM(suggestion);
       }
     },
@@ -251,7 +236,6 @@ export default {
     useOSM(suggestion) {
       this.loading = 'Connecting to OpenStreetMap...'
       
-      // it may take a while to load data. 
       this.restartLoadingMonitor();
       Query.runFromOptions(new LoadOptions({
         wayFilter: Query.Road,
@@ -265,7 +249,7 @@ export default {
         } else {
           grid.setName(suggestion.name);
           grid.setId(suggestion.areaId || suggestion.osm_id);
-          grid.setIsArea(suggestion.areaId); // osm nodes don't have area.
+          grid.setIsArea(suggestion.areaId);
           grid.setBBox(serializeBBox(suggestion.bbox));
           this.$emit('loaded', grid);
         }
@@ -358,9 +342,15 @@ function parseBBox(bboxStr) {
 </script>
 
 <style lang="stylus">
-@import('../vars.styl');
+@import '../vars.styl';
 .find-place  {
   width: desktop-controls-width;
+  max-width: 100%;
+}
+
+.header-section {
+  text-align: center;
+  margin-bottom: 16px;
 }
 
 h3.site-header {
@@ -368,6 +358,8 @@ h3.site-header {
   font-weight: normal;
   font-size: 32px;
   text-align: center;
+  color: #ffffff;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
 }
 
 input {
@@ -449,7 +441,7 @@ input {
     list-style-type: none;
     margin: 0;
     padding: 0;
-    max-height: calc(100vh - 128px);
+    max-height: 50vh;
     overflow-y: auto;
     overflow-x: hidden;
   }
@@ -473,23 +465,12 @@ input {
 }
 
 .find-place {
-  position: absolute;
+  position: relative;
   display: flex;
   flex-direction: column;
-  top: 8px;
-  left: 50%;
-
-  transform: translateX(-50%) translateY(0);
-  transition-timing-function: ease-out;
-  transition-property: top left transform;
-  transition-duration: 0.2s;
+  z-index: 100;
 }
 
-.find-place.centered {
-  top: 50%;
-  left: 50%;
-  transform: translateX(-50%) translateY(-143px);
-}
 .load-padding {
   padding-left: 16px;
 }
@@ -497,6 +478,8 @@ input {
   padding: 8px;
   margin: 0;
   text-align: center;
+  color: rgba(255, 255, 255, 0.8);
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
 }
 
 .cancel-request {
@@ -538,11 +521,6 @@ input {
   .find-place {
     width: 100%;
   }
-  .find-place.centered {
-    top: 8px;
-    left: 0;
-    transform: none;
-  }
   .message {
     font-size: 12px;
   }
@@ -551,6 +529,14 @@ input {
     .note {
       font-size: 9px;
     }
+  }
+  
+  h3.site-header {
+    font-size: 24px;
+  }
+  
+  .description {
+    font-size: 12px;
   }
 }
 
