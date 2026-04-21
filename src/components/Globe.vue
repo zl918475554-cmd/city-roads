@@ -21,6 +21,7 @@ export default {
       earth: null,
       nightSide: null,
       atmosphere: null,
+      atmosphereGlow: null,
       cityLights: null,
       stars: null,
       animationId: null,
@@ -170,39 +171,40 @@ export default {
       ctx.fillStyle = oceanGradient;
       ctx.fillRect(0, 0, width, height);
       
+      this._drawContinents(ctx, width, height);
+      
+      this._addTerrainDetails(ctx, width, height);
+      
+      return canvas;
+    },
+    
+    _drawContinents(ctx, width, height) {
       const continents = this._getContinentData();
       
       continents.forEach(continent => {
-        const points = continent.points;
-        const color = continent.color || '#3d6b2e';
-        
-        if (points.length < 3) return;
+        if (continent.points.length < 3) return;
         
         ctx.beginPath();
         ctx.moveTo(
-          this._lonToX(points[0].lon, width),
-          this._latToY(points[0].lat, height)
+          this._lonToX(continent.points[0].lon, width),
+          this._latToY(continent.points[0].lat, height)
         );
         
-        for (let i = 1; i < points.length; i++) {
+        for (let i = 1; i < continent.points.length; i++) {
           ctx.lineTo(
-            this._lonToX(points[i].lon, width),
-            this._latToY(points[i].lat, height)
+            this._lonToX(continent.points[i].lon, width),
+            this._latToY(continent.points[i].lat, height)
           );
         }
         ctx.closePath();
         
-        ctx.fillStyle = color;
+        ctx.fillStyle = continent.color || '#3d6b2e';
         ctx.fill();
         
         ctx.strokeStyle = '#2d5020';
         ctx.lineWidth = 1;
         ctx.stroke();
       });
-      
-      this._addTerrainAndLakes(ctx, width, height);
-      
-      return canvas;
     },
     
     _lonToX(lon, width) {
@@ -343,29 +345,6 @@ export default {
           ]
         },
         {
-          name: 'Southeast Asia',
-          color: '#4a7c3a',
-          points: [
-            {lon: 95, lat: 28}, {lon: 100, lat: 26}, {lon: 105, lat: 24},
-            {lon: 110, lat: 22}, {lon: 115, lat: 20}, {lon: 120, lat: 18},
-            {lon: 124, lat: 14}, {lon: 126, lat: 10}, {lon: 125, lat: 6},
-            {lon: 120, lat: 8}, {lon: 115, lat: 10}, {lon: 110, lat: 12},
-            {lon: 105, lat: 14}, {lon: 100, lat: 16}, {lon: 98, lat: 18},
-            {lon: 96, lat: 22}, {lon: 95, lat: 26}
-          ]
-        },
-        {
-          name: 'Japan',
-          color: '#4a7c3a',
-          points: [
-            {lon: 130, lat: 34}, {lon: 133, lat: 33}, {lon: 136, lat: 36},
-            {lon: 138, lat: 38}, {lon: 140, lat: 40}, {lon: 141, lat: 42},
-            {lon: 142, lat: 45}, {lon: 143, lat: 43}, {lon: 142, lat: 41},
-            {lon: 141, lat: 39}, {lon: 140, lat: 37}, {lon: 138, lat: 35},
-            {lon: 136, lat: 33}, {lon: 134, lat: 32}, {lon: 132, lat: 33}
-          ]
-        },
-        {
           name: 'Australia',
           color: '#8b7355',
           points: [
@@ -381,16 +360,6 @@ export default {
             {lon: 141, lat: -15}, {lon: 138, lat: -14}, {lon: 135, lat: -13},
             {lon: 132, lat: -13}, {lon: 129, lat: -14}, {lon: 126, lat: -15},
             {lon: 123, lat: -16}, {lon: 120, lat: -17}, {lon: 117, lat: -18}
-          ]
-        },
-        {
-          name: 'New Zealand',
-          color: '#4a7c3a',
-          points: [
-            {lon: 166, lat: -46}, {lon: 168, lat: -44}, {lon: 170, lat: -43},
-            {lon: 172, lat: -41}, {lon: 174, lat: -39}, {lon: 176, lat: -37},
-            {lon: 178, lat: -36}, {lon: 177, lat: -38}, {lon: 175, lat: -40},
-            {lon: 173, lat: -42}, {lon: 171, lat: -44}, {lon: 169, lat: -46}
           ]
         },
         {
@@ -413,43 +382,43 @@ export default {
           color: '#4a7c3a',
           points: [
             {lon: -24, lat: 66}, {lon: -22, lat: 66}, {lon: -20, lat: 65},
-            {lon: -18, lat: 64}, {lon: -16, lat: 63}, {lon: -14, lat: 64},
+            {lon: -18, lat: 64}, {lon: -16, lat:  63}, {lon: -14, lat: 64},
             {lon: -13, lat: 65}, {lon: -15, lat: 66}, {lon: -18, lat: 66},
             {lon: -20, lat: 66}, {lon: -22, lat: 66}
+          ]
+        },
+        {
+          name: 'Japan',
+          color: '#4a7c3a',
+          points: [
+            {lon: 130, lat: 34}, {lon: 133, lat: 33}, {lon: 136, lat: 36},
+            {lon: 138, lat: 38}, {lon: 140, lat: 40}, {lon: 141, lat: 42},
+            {lon: 142, lat: 45}, {lon: 143, lat: 43}, {lon: 142, lat: 41},
+            {lon: 141, lat: 39}, {lon: 140, lat: 37}, {lon: 138, lat: 35},
+            {lon: 136, lat: 33}, {lon: 134, lat: 32}, {lon: 132, lat: 33}
+          ]
+        },
+        {
+          name: 'New Zealand',
+          color: '#4a7c3a',
+          points: [
+            {lon: 166, lat: -46}, {lon: 168, lat: -44}, {lon: 170, lat: -43},
+            {lon: 172, lat: -41}, {lon: 174, lat: -39}, {lon: 176, lat: -37},
+            {lon: 178, lat: -36}, {lon: 177, lat: -38}, {lon: 175, lat: -40},
+            {lon: 173, lat: -42}, {lon: 171, lat: -44}, {lon: 169, lat: -46}
           ]
         }
       ];
     },
     
-    _addTerrainAndLakes(ctx, width, height) {
+    _addTerrainDetails(ctx, width, height) {
       ctx.fillStyle = 'rgba(139, 115, 85, 0.3)';
       const mountains = [
         {lon: -117, lat: 40, size: 30},
         {lon: -105, lat: 39, size: 25},
-        {lon: -110, lat: 45, size: 20},
-        {lon: -90, lat: 35, size: 15},
         {lon: 5, lat: 46, size: 20},
-        {lon: 10, lat: 47, size: 18},
-        {lon: 15, lat: 46, size: 15},
-        {lon: 8, lat: 45, size: 12},
-        {lon: 5, lat: 45, size: 10},
         {lon: 38, lat: 2, size: 25},
-        {lon: 32, lat: 5, size: 20},
-        {lon: 42, lat: 0, size: 18},
-        {lon: 25, lat: 15, size: 15},
-        {lon: 35, lat: 35, size: 20},
-        {lon: 73, lat: 35, size: 30},
-        {lon: 80, lat: 28, size: 25},
-        {lon: 87, lat: 35, size: 28},
-        {lon: 95, lat: 32, size: 20},
-        {lon: 105, lat: 30, size: 18},
-        {lon: 110, lat: 35, size: 15},
-        {lon: 118, lat: 36, size: 12},
-        {lon: 120, lat: 32, size: 10},
-        {lon: -70, lat: -10, size: 18},
-        {lon: -65, lat: -15, size: 15},
-        {lon: -60, lat: -20, size: 12},
-        {lon: -147, lat: 65, size: 20}
+        {lon: 73, lat: 35, size: 30}
       ];
       
       mountains.forEach(m => {
@@ -465,27 +434,6 @@ export default {
           ctx.arc(x + offsetX, y + offsetY, size, 0, Math.PI * 2);
           ctx.fill();
         }
-      });
-      
-      ctx.fillStyle = '#1a68a0';
-      const lakes = [
-        {lon: -82, lat: 45, size: 8},
-        {lon: -78, lat: 43, size: 10},
-        {lon: -74, lat: 44, size: 6},
-        {lon: -80, lat: 42, size: 5},
-        {lon: -85, lat: 46, size: 4},
-        {lon: 5, lat: 47, size: 4},
-        {lon: 12, lat: 46, size: 3},
-        {lon: 30, lat: 45, size: 5}
-      ];
-      
-      lakes.forEach(l => {
-        const x = this._lonToX(l.lon, width);
-        const y = this._latToY(l.lat, height);
-        
-        ctx.beginPath();
-        ctx.ellipse(x, y, l.size * 2, l.size, Math.random() * Math.PI, 0, Math.PI * 2);
-        ctx.fill();
       });
     },
     
@@ -562,74 +510,18 @@ export default {
         {x: toX(-74), y: toY(40.7), population: 20},
         {x: toX(-118), y: toY(34), population: 18},
         {x: toX(-87), y: toY(41.8), population: 15},
-        {x: toX(-95), y: toY(29.7), population: 12},
-        {x: toX(-122), y: toY(37.7), population: 14},
-        {x: toX(-71), y: toY(42.3), population: 12},
-        {x: toX(-79), y: toY(43.6), population: 11},
-        {x: toX(-112), y: toY(33.4), population: 10},
-        {x: toX(-86), y: toY(39.7), population: 9},
-        {x: toX(-96), y: toY(32.7), population: 8},
-        
         {x: toX(2.3), y: toY(48.8), population: 18},
         {x: toX(-0.1), y: toY(51.5), population: 19},
         {x: toX(13.4), y: toY(52.5), population: 17},
-        {x: toX(12.5), y: toY(41.9), population: 14},
-        {x: toX(4.8), y: toY(52.3), population: 12},
-        {x: toX(6.1), y: toY(49.6), population: 10},
-        {x: toX(2.2), y: toY(48.8), population: 15},
-        {x: toX(11.5), y: toY(48.1), population: 9},
-        {x: toX(9.1), y: toY(45.4), population: 8},
-        {x: toX(3.7), y: toY(51.0), population: 7},
-        
         {x: toX(116.4), y: toY(39.9), population: 25},
         {x: toX(121.4), y: toY(31.2), population: 28},
         {x: toX(139.7), y: toY(35.7), population: 30},
         {x: toX(127), y: toY(37.5), population: 22},
-        {x: toX(114), y: toY(22.3), population: 18},
-        {x: toX(113), y: toY(23.1), population: 16},
-        {x: toX(126.9), y: toY(33.4), population: 14},
-        {x: toX(100.5), y: toY(13.7), population: 13},
         {x: toX(77.2), y: toY(28.6), population: 20},
-        {x: toX(72.8), y: toY(19), population: 18},
-        {x: toX(88.3), y: toY(22.5), population: 12},
-        {x: toX(106.8), y: toY(10.8), population: 11},
-        {x: toX(104.9), y: toY(1.3), population: 10},
-        {x: toX(90.4), y: toY(23.8), population: 9},
-        {x: toX(113.5), y: toY(22.2), population: 8},
-        {x: toX(120.9), y: toY(31.2), population: 7},
-        {x: toX(118.7), y: toY(32.0), population: 6},
-        
         {x: toX(151.2), y: toY(-33.8), population: 12},
-        {x: toX(144.9), y: toY(-37.8), population: 10},
-        {x: toX(153.0), y: toY(-27.4), population: 6},
-        {x: toX(174.7), y: toY(-36.8), population: 6},
-        
         {x: toX(31.2), y: toY(30), population: 15},
-        {x: toX(35.5), y: toY(33.5), population: 12},
-        {x: toX(46.6), y: toY(24.7), population: 10},
-        {x: toX(55.2), y: toY(25.2), population: 8},
-        {x: toX(51.5), y: toY(25.3), population: 7},
-        {x: toX(58.3), y: toY(23.6), population: 6},
-        
         {x: toX(-43.2), y: toY(-22.9), population: 12},
-        {x: toX(-46.6), y: toY(-23.5), population: 10},
-        {x: toX(-34.9), y: toY(-8), population: 8},
-        {x: toX(-74), y: toY(4.6), population: 10},
-        {x: toX(-58.3), y: toY(-34.6), population: 11},
-        {x: toX(-77), y: toY(-12), population: 9},
-        {x: toX(-38.5), y: toY(-12.9), population: 8},
-        {x: toX(-79.0), y: toY(-1.8), population: 7},
-        
-        {x: toX(37.6), y: toY(55.7), population: 18},
-        {x: toX(30.5), y: toY(59.9), population: 10},
-        {x: toX(49.2), y: toY(55.7), population: 8},
-        {x: toX(82.9), y: toY(55), population: 6},
-        {x: toX(65.5), y: toY(57.1), population: 5},
-        
-        {x: toX(28), y: toY(-26.2), population: 8},
-        {x: toX(18.4), y: toY(-33.9), population: 7},
-        {x: toX(3.3), y: toY(6.4), population: 6},
-        {x: toX(2.9), y: toY(6.5), population: 5}
+        {x: toX(37.6), y: toY(55.7), population: 18}
       ];
     },
     
@@ -649,12 +541,7 @@ export default {
         {lon: 121.4, lat: 31.2, intensity: 1.0},
         {lon: 139.7, lat: 35.7, intensity: 1.0},
         {lon: 127, lat: 37.5, intensity: 0.95},
-        {lon: 77.2, lat: 28.6, intensity: 0.85},
-        {lon: 37.6, lat: 55.7, intensity: 0.9},
-        {lon: 151.2, lat: -33.8, intensity: 0.75},
-        {lon: -43.2, lat: -22.9, intensity: 0.85},
-        {lon: 31.2, lat: 30, intensity: 0.8},
-        {lon: 100.5, lat: 13.7, intensity: 0.75}
+        {lon: 77.2, lat: 28.6, intensity: 0.85}
       ];
       
       cities.forEach(city => {
@@ -698,6 +585,7 @@ export default {
     
     _createAtmosphere() {
       const three = this._three;
+      
       const atmosphereGeometry = new THREE.SphereGeometry(1.015, 64, 64);
       
       const atmosphereMaterial = new THREE.MeshBasicMaterial({
@@ -718,8 +606,8 @@ export default {
         side: THREE.BackSide
       });
       
-      const glowMesh = new THREE.Mesh(glowGeometry, glowMaterial);
-      three.scene.add(glowMesh);
+      three.atmosphereGlow = new THREE.Mesh(glowGeometry, glowMaterial);
+      three.scene.add(three.atmosphereGlow);
     },
     
     _updateDayNightCycle() {
