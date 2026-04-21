@@ -473,22 +473,18 @@ input {
 }
 
 .find-place {
-  position: absolute;
+  position: relative;
   display: flex;
   flex-direction: column;
-  top: 8px;
-  left: 50%;
-
-  transform: translateX(-50%) translateY(0);
-  transition-timing-function: ease-out;
-  transition-property: top left transform;
-  transition-duration: 0.2s;
+  width: 100%;
+  max-width: desktop-controls-width;
 }
 
 .find-place.centered {
-  top: 50%;
-  left: 50%;
-  transform: translateX(-50%) translateY(-143px);
+  position: relative;
+  top: auto;
+  left: auto;
+  transform: none;
 }
 .load-padding {
   padding-left: 16px;
@@ -537,11 +533,7 @@ input {
 @media (max-width: small-screen) {
   .find-place {
     width: 100%;
-  }
-  .find-place.centered {
-    top: 8px;
-    left: 0;
-    transform: none;
+    max-width: 100%;
   }
   .message {
     font-size: 12px;
