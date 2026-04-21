@@ -161,265 +161,332 @@ export default {
       canvas.height = height;
       const ctx = canvas.getContext('2d');
       
-      const gradient = ctx.createLinearGradient(0, 0, 0, height);
-      gradient.addColorStop(0, '#1a4a6e');
-      gradient.addColorStop(0.3, '#2d6a9a');
-      gradient.addColorStop(0.5, '#3498db');
-      gradient.addColorStop(0.7, '#2d6a9a');
-      gradient.addColorStop(1, '#1a4a6e');
-      ctx.fillStyle = gradient;
+      const oceanGradient = ctx.createLinearGradient(0, 0, 0, height);
+      oceanGradient.addColorStop(0, '#0c2d48');
+      oceanGradient.addColorStop(0.2, '#14507a');
+      oceanGradient.addColorStop(0.5, '#1a68a0');
+      oceanGradient.addColorStop(0.8, '#14507a');
+      oceanGradient.addColorStop(1, '#0c2d48');
+      ctx.fillStyle = oceanGradient;
       ctx.fillRect(0, 0, width, height);
       
-      const continents = this._getContinentsPath(width, height);
-      ctx.fillStyle = '#5d7a3d';
-      ctx.fill(continents);
+      const continents = this._getContinentData();
       
-      ctx.strokeStyle = '#4a6230';
-      ctx.lineWidth = 2;
-      ctx.stroke(continents);
+      continents.forEach(continent => {
+        const points = continent.points;
+        const color = continent.color || '#3d6b2e';
+        
+        if (points.length < 3) return;
+        
+        ctx.beginPath();
+        ctx.moveTo(
+          this._lonToX(points[0].lon, width),
+          this._latToY(points[0].lat, height)
+        );
+        
+        for (let i = 1; i < points.length; i++) {
+          ctx.lineTo(
+            this._lonToX(points[i].lon, width),
+            this._latToY(points[i].lat, height)
+          );
+        }
+        ctx.closePath();
+        
+        ctx.fillStyle = color;
+        ctx.fill();
+        
+        ctx.strokeStyle = '#2d5020';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      });
       
-      this._addTerrainDetails(ctx, width, height);
+      this._addTerrainAndLakes(ctx, width, height);
       
       return canvas;
     },
     
-    _getContinentsPath(width, height) {
-      const path = new Path2D();
-      
-      const toX = lon => (lon + 180) * width / 360;
-      const toY = lat => (90 - lat) * height / 180;
-      
-      path.moveTo(toX(-170), toY(70));
-      path.lineTo(toX(-168), toY(65));
-      path.lineTo(toX(-165), toY(60));
-      path.lineTo(toX(-160), toY(55));
-      path.lineTo(toX(-155), toY(52));
-      path.lineTo(toX(-150), toY(50));
-      path.lineTo(toX(-145), toY(48));
-      path.lineTo(toX(-140), toY(45));
-      path.lineTo(toX(-135), toY(42));
-      path.lineTo(toX(-130), toY(40));
-      path.lineTo(toX(-125), toY(35));
-      path.lineTo(toX(-120), toY(30));
-      path.lineTo(toX(-115), toY(25));
-      path.lineTo(toX(-110), toY(20));
-      path.lineTo(toX(-105), toY(15));
-      path.lineTo(toX(-100), toY(10));
-      path.lineTo(toX(-95), toY(5));
-      path.lineTo(toX(-90), toY(0));
-      path.lineTo(toX(-85), toY(-5));
-      path.lineTo(toX(-80), toY(-10));
-      path.lineTo(toX(-75), toY(-15));
-      path.lineTo(toX(-70), toY(-20));
-      path.lineTo(toX(-65), toY(-25));
-      path.lineTo(toX(-60), toY(-30));
-      path.lineTo(toX(-55), toY(-35));
-      path.lineTo(toX(-50), toY(-40));
-      path.lineTo(toX(-45), toY(-45));
-      path.lineTo(toX(-50), toY(-50));
-      path.lineTo(toX(-55), toY(-52));
-      path.lineTo(toX(-60), toY(-54));
-      path.lineTo(toX(-65), toY(-56));
-      path.lineTo(toX(-70), toY(-55));
-      path.lineTo(toX(-72), toY(-50));
-      path.lineTo(toX(-75), toY(-45));
-      path.lineTo(toX(-70), toY(-40));
-      path.lineTo(toX(-65), toY(-35));
-      path.lineTo(toX(-60), toY(-30));
-      path.lineTo(toX(-55), toY(-25));
-      path.lineTo(toX(-50), toY(-20));
-      path.lineTo(toX(-45), toY(-15));
-      path.lineTo(toX(-40), toY(-10));
-      path.lineTo(toX(-35), toY(-5));
-      path.lineTo(toX(-34), toY(0));
-      path.lineTo(toX(-35), toY(5));
-      path.lineTo(toX(-40), toY(10));
-      path.lineTo(toX(-45), toY(15));
-      path.lineTo(toX(-50), toY(20));
-      path.lineTo(toX(-55), toY(25));
-      path.lineTo(toX(-60), toY(30));
-      path.lineTo(toX(-65), toY(35));
-      path.lineTo(toX(-70), toY(40));
-      path.lineTo(toX(-75), toY(45));
-      path.lineTo(toX(-80), toY(50));
-      path.lineTo(toX(-85), toY(55));
-      path.lineTo(toX(-90), toY(60));
-      path.lineTo(toX(-95), toY(65));
-      path.lineTo(toX(-100), toY(70));
-      path.lineTo(toX(-105), toY(72));
-      path.lineTo(toX(-110), toY(70));
-      path.lineTo(toX(-115), toY(68));
-      path.lineTo(toX(-120), toY(65));
-      path.lineTo(toX(-125), toY(62));
-      path.lineTo(toX(-130), toY(60));
-      path.lineTo(toX(-135), toY(58));
-      path.lineTo(toX(-140), toY(60));
-      path.lineTo(toX(-145), toY(62));
-      path.lineTo(toX(-150), toY(65));
-      path.lineTo(toX(-155), toY(68));
-      path.lineTo(toX(-160), toY(70));
-      path.lineTo(toX(-165), toY(72));
-      path.closePath();
-      
-      path.moveTo(toX(-10), toY(36));
-      path.lineTo(toX(-8), toY(43));
-      path.lineTo(toX(-5), toY(51));
-      path.lineTo(toX(0), toY(60));
-      path.lineTo(toX(5), toY(65));
-      path.lineTo(toX(10), toY(70));
-      path.lineTo(toX(15), toY(68));
-      path.lineTo(toX(20), toY(65));
-      path.lineTo(toX(25), toY(60));
-      path.lineTo(toX(30), toY(55));
-      path.lineTo(toX(35), toY(50));
-      path.lineTo(toX(30), toY(45));
-      path.lineTo(toX(25), toY(40));
-      path.lineTo(toX(20), toY(35));
-      path.lineTo(toX(15), toY(30));
-      path.lineTo(toX(10), toY(25));
-      path.lineTo(toX(5), toY(20));
-      path.lineTo(toX(0), toY(15));
-      path.lineTo(toX(-5), toY(10));
-      path.lineTo(toX(-10), toY(5));
-      path.lineTo(toX(-15), toY(0));
-      path.lineTo(toX(-17), toY(5));
-      path.lineTo(toX(-15), toY(10));
-      path.lineTo(toX(-13), toY(15));
-      path.lineTo(toX(-12), toY(20));
-      path.lineTo(toX(-11), toY(25));
-      path.lineTo(toX(-10), toY(30));
-      path.closePath();
-      
-      path.moveTo(toX(-10), toY(5));
-      path.lineTo(toX(-8), toY(0));
-      path.lineTo(toX(-5), toY(-5));
-      path.lineTo(toX(-3), toY(-10));
-      path.lineTo(toX(0), toY(-15));
-      path.lineTo(toX(3), toY(-20));
-      path.lineTo(toX(5), toY(-25));
-      path.lineTo(toX(8), toY(-30));
-      path.lineTo(toX(10), toY(-35));
-      path.lineTo(toX(15), toY(-35));
-      path.lineTo(toX(18), toY(-30));
-      path.lineTo(toX(20), toY(-25));
-      path.lineTo(toX(22), toY(-20));
-      path.lineTo(toX(25), toY(-15));
-      path.lineTo(toX(27), toY(-10));
-      path.lineTo(toX(30), toY(-5));
-      path.lineTo(toX(32), toY(0));
-      path.lineTo(toX(35), toY(5));
-      path.lineTo(toX(33), toY(10));
-      path.lineTo(toX(30), toY(15));
-      path.lineTo(toX(27), toY(20));
-      path.lineTo(toX(25), toY(25));
-      path.lineTo(toX(23), toY(30));
-      path.lineTo(toX(20), toY(35));
-      path.lineTo(toX(18), toY(40));
-      path.lineTo(toX(15), toY(45));
-      path.lineTo(toX(13), toY(50));
-      path.lineTo(toX(15), toY(55));
-      path.lineTo(toX(20), toY(55));
-      path.lineTo(toX(25), toY(50));
-      path.lineTo(toX(30), toY(50));
-      path.lineTo(toX(35), toY(50));
-      path.lineTo(toX(40), toY(45));
-      path.lineTo(toX(45), toY(40));
-      path.lineTo(toX(50), toY(35));
-      path.lineTo(toX(55), toY(30));
-      path.lineTo(toX(60), toY(25));
-      path.lineTo(toX(65), toY(20));
-      path.lineTo(toX(70), toY(15));
-      path.lineTo(toX(75), toY(10));
-      path.lineTo(toX(80), toY(5));
-      path.lineTo(toX(85), toY(0));
-      path.lineTo(toX(90), toY(-5));
-      path.lineTo(toX(95), toY(-10));
-      path.lineTo(toX(100), toY(-15));
-      path.lineTo(toX(105), toY(-20));
-      path.lineTo(toX(110), toY(-25));
-      path.lineTo(toX(115), toY(-30));
-      path.lineTo(toX(120), toY(-35));
-      path.lineTo(toX(125), toY(-40));
-      path.lineTo(toX(130), toY(-35));
-      path.lineTo(toX(135), toY(-30));
-      path.lineTo(toX(140), toY(-25));
-      path.lineTo(toX(145), toY(-20));
-      path.lineTo(toX(150), toY(-15));
-      path.lineTo(toX(155), toY(-10));
-      path.lineTo(toX(160), toY(-5));
-      path.lineTo(toX(165), toY(0));
-      path.lineTo(toX(170), toY(5));
-      path.lineTo(toX(175), toY(10));
-      path.lineTo(toX(175), toY(15));
-      path.lineTo(toX(170), toY(20));
-      path.lineTo(toX(165), toY(25));
-      path.lineTo(toX(160), toY(30));
-      path.lineTo(toX(155), toY(35));
-      path.lineTo(toX(150), toY(40));
-      path.lineTo(toX(145), toY(45));
-      path.lineTo(toX(140), toY(50));
-      path.lineTo(toX(135), toY(55));
-      path.lineTo(toX(130), toY(60));
-      path.lineTo(toX(125), toY(65));
-      path.lineTo(toX(120), toY(70));
-      path.lineTo(toX(115), toY(75));
-      path.lineTo(toX(110), toY(72));
-      path.lineTo(toX(105), toY(70));
-      path.lineTo(toX(100), toY(68));
-      path.lineTo(toX(95), toY(65));
-      path.lineTo(toX(90), toY(62));
-      path.lineTo(toX(85), toY(60));
-      path.lineTo(toX(80), toY(58));
-      path.lineTo(toX(75), toY(56));
-      path.lineTo(toX(70), toY(54));
-      path.lineTo(toX(65), toY(52));
-      path.lineTo(toX(60), toY(50));
-      path.lineTo(toX(55), toY(48));
-      path.lineTo(toX(50), toY(46));
-      path.lineTo(toX(45), toY(44));
-      path.lineTo(toX(40), toY(42));
-      path.lineTo(toX(35), toY(40));
-      path.lineTo(toX(30), toY(38));
-      path.lineTo(toX(25), toY(36));
-      path.lineTo(toX(20), toY(34));
-      path.lineTo(toX(15), toY(32));
-      path.lineTo(toX(10), toY(30));
-      path.lineTo(toX(5), toY(28));
-      path.lineTo(toX(0), toY(26));
-      path.lineTo(toX(-5), toY(24));
-      path.lineTo(toX(-10), toY(22));
-      path.lineTo(toX(-15), toY(20));
-      path.lineTo(toX(-17), toY(15));
-      path.lineTo(toX(-15), toY(10));
-      path.lineTo(toX(-10), toY(5));
-      path.closePath();
-      
-      return path;
+    _lonToX(lon, width) {
+      return (lon + 180) * width / 360;
     },
     
-    _addTerrainDetails(ctx, width, height) {
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
+    _latToY(lat, height) {
+      return (90 - lat) * height / 180;
+    },
+    
+    _getContinentData() {
+      return [
+        {
+          name: 'North America',
+          color: '#4a7c3a',
+          points: [
+            {lon: -170, lat: 65}, {lon: -168, lat: 60}, {lon: -165, lat: 55},
+            {lon: -160, lat: 50}, {lon: -155, lat: 45}, {lon: -150, lat: 40},
+            {lon: -145, lat: 35}, {lon: -140, lat: 30}, {lon: -135, lat: 25},
+            {lon: -130, lat: 20}, {lon: -125, lat: 15}, {lon: -120, lat: 10},
+            {lon: -115, lat: 5}, {lon: -110, lat: 0}, {lon: -105, lat: -5},
+            {lon: -100, lat: -10}, {lon: -95, lat: -15}, {lon: -90, lat: -20},
+            {lon: -85, lat: -25}, {lon: -80, lat: -30}, {lon: -75, lat: -35},
+            {lon: -70, lat: -40}, {lon: -65, lat: -45}, {lon: -60, lat: -50},
+            {lon: -55, lat: -55}, {lon: -50, lat: -55}, {lon: -45, lat: -50},
+            {lon: -40, lat: -45}, {lon: -35, lat: -40}, {lon: -30, lat: -35},
+            {lon: -25, lat: -30}, {lon: -20, lat: -25}, {lon: -15, lat: -20},
+            {lon: -10, lat: -15}, {lon: -5, lat: -10}, {lon: 0, lat: -5},
+            {lon: 5, lat: 0}, {lon: 10, lat: 5}, {lon: 15, lat: 10},
+            {lon: 20, lat: 15}, {lon: 25, lat: 20}, {lon: 30, lat: 25},
+            {lon: 35, lat: 30}, {lon: 40, lat: 35}, {lon: 45, lat: 40},
+            {lon: 50, lat: 45}, {lon: 55, lat: 50}, {lon: 60, lat: 55},
+            {lon: 65, lat: 60}, {lon: 70, lat: 65}, {lon: 75, lat: 70},
+            {lon: 80, lat: 75}, {lon: 85, lat: 80}, {lon: 90, lat: 85},
+            {lon: -180, lat: 85}, {lon: -175, lat: 80}, {lon: -170, lat: 75},
+            {lon: -168, lat: 70}
+          ]
+        },
+        {
+          name: 'South America',
+          color: '#3d6b2e',
+          points: [
+            {lon: -80, lat: 12}, {lon: -78, lat: 5}, {lon: -75, lat: 0},
+            {lon: -70, lat: -5}, {lon: -68, lat: -10}, {lon: -66, lat: -15},
+            {lon: -64, lat: -20}, {lon: -62, lat: -25}, {lon: -60, lat: -30},
+            {lon: -58, lat: -35}, {lon: -56, lat: -40}, {lon: -54, lat: -45},
+            {lon: -52, lat: -50}, {lon: -50, lat: -55}, {lon: -55, lat: -55},
+            {lon: -60, lat: -52}, {lon: -65, lat: -50}, {lon: -70, lat: -48},
+            {lon: -75, lat: -45}, {lon: -78, lat: -40}, {lon: -80, lat: -35},
+            {lon: -82, lat: -30}, {lon: -84, lat: -25}, {lon: -86, lat: -20},
+            {lon: -88, lat: -15}, {lon: -86, lat: -10}, {lon: -84, lat: -5},
+            {lon: -82, lat: 0}, {lon: -80, lat: 5}, {lon: -78, lat: 10}
+          ]
+        },
+        {
+          name: 'Europe',
+          color: '#4a7c3a',
+          points: [
+            {lon: -10, lat: 36}, {lon: -5, lat: 43}, {lon: 0, lat: 51},
+            {lon: 5, lat: 60}, {lon: 10, lat: 65}, {lon: 15, lat: 70},
+            {lon: 20, lat: 75}, {lon: 30, lat: 78}, {lon: 40, lat: 75},
+            {lon: 50, lat: 72}, {lon: 55, lat: 68}, {lon: 60, lat: 65},
+            {lon: 58, lat: 60}, {lon: 55, lat: 55}, {lon: 50, lat: 50},
+            {lon: 45, lat: 45}, {lon: 40, lat: 40}, {lon: 35, lat: 36},
+            {lon: 30, lat: 32}, {lon: 25, lat: 28}, {lon: 20, lat: 25},
+            {lon: 15, lat: 22}, {lon: 10, lat: 20}, {lon: 5, lat: 18},
+            {lon: 0, lat: 16}, {lon: -5, lat: 14}, {lon: -8, lat: 20},
+            {lon: -10, lat: 28}, {lon: -9, lat: 32}
+          ]
+        },
+        {
+          name: 'Africa',
+          color: '#3d6b2e',
+          points: [
+            {lon: -17, lat: 28}, {lon: -15, lat: 20}, {lon: -12, lat: 15},
+            {lon: -8, lat: 10}, {lon: -5, lat: 5}, {lon: -2, lat: 0},
+            {lon: 3, lat: -5}, {lon: 8, lat: -10}, {lon: 12, lat: -15},
+            {lon: 17, lat: -20}, {lon: 22, lat: -25}, {lon: 27, lat: -30},
+            {lon: 32, lat: -35}, {lon: 37, lat: -35}, {lon: 42, lat: -30},
+            {lon: 47, lat: -25}, {lon: 51, lat: -20}, {lon: 55, lat: -15},
+            {lon: 58, lat: -10}, {lon: 62, lat: -5}, {lon: 65, lat: 0},
+            {lon: 62, lat: 5}, {lon: 58, lat: 10}, {lon: 55, lat: 12},
+            {lon: 52, lat: 15}, {lon: 48, lat: 18}, {lon: 44, lat: 20},
+            {lon: 40, lat: 22}, {lon: 36, lat: 25}, {lon: 32, lat: 28},
+            {lon: 28, lat: 30}, {lon: 24, lat: 32}, {lon: 20, lat: 34},
+            {lon: 16, lat: 36}, {lon: 12, lat: 36}, {lon: 8, lat: 35},
+            {lon: 4, lat: 34}, {lon: 0, lat: 32}, {lon: -4, lat: 30},
+            {lon: -8, lat: 28}, {lon: -12, lat: 28}
+          ]
+        },
+        {
+          name: 'Asia',
+          color: '#4a7c3a',
+          points: [
+            {lon: 25, lat: 40}, {lon: 30, lat: 45}, {lon: 35, lat: 50},
+            {lon: 40, lat: 55}, {lon: 45, lat: 60}, {lon: 50, lat: 65},
+            {lon: 55, lat: 70}, {lon: 60, lat: 72}, {lon: 70, lat: 75},
+            {lon: 80, lat: 78}, {lon: 90, lat: 80}, {lon: 100, lat: 80},
+            {lon: 110, lat: 78}, {lon: 120, lat: 75}, {lon: 130, lat: 72},
+            {lon: 140, lat: 70}, {lon: 150, lat: 68}, {lon: 160, lat: 65},
+            {lon: 170, lat: 62}, {lon: 180, lat: 60}, {lon: 175, lat: 55},
+            {lon: 170, lat: 50}, {lon: 165, lat: 45}, {lon: 160, lat: 40},
+            {lon: 155, lat: 35}, {lon: 150, lat: 30}, {lon: 145, lat: 25},
+            {lon: 140, lat: 20}, {lon: 135, lat: 15}, {lon: 130, lat: 10},
+            {lon: 125, lat: 5}, {lon: 120, lat: 0}, {lon: 115, lat: -5},
+            {lon: 110, lat: -7}, {lon: 105, lat: -5}, {lon: 100, lat: -2},
+            {lon: 95, lat: 2}, {lon: 90, lat: 5}, {lon: 85, lat: 8},
+            {lon: 80, lat: 10}, {lon: 75, lat: 12}, {lon: 70, lat: 14},
+            {lon: 65, lat: 16}, {lon: 60, lat: 18}, {lon: 55, lat: 20},
+            {lon: 50, lat: 22}, {lon: 45, lat: 24}, {lon: 40, lat: 26},
+            {lon: 35, lat: 28}, {lon: 30, lat: 30}, {lon: 28, lat: 34},
+            {lon: 25, lat: 38}
+          ]
+        },
+        {
+          name: 'Arabian Peninsula',
+          color: '#8b7355',
+          points: [
+            {lon: 32, lat: 30}, {lon: 35, lat: 28}, {lon: 40, lat: 26},
+            {lon: 45, lat: 24}, {lon: 50, lat: 22}, {lon: 55, lat: 20},
+            {lon: 60, lat: 18}, {lon: 65, lat: 16}, {lon: 68, lat: 12},
+            {lon: 70, lat: 8}, {lon: 65, lat: 6}, {lon: 60, lat: 8},
+            {lon: 55, lat: 10}, {lon: 50, lat: 12}, {lon: 45, lat: 14},
+            {lon: 40, lat: 16}, {lon: 35, lat: 18}, {lon: 32, lat: 20},
+            {lon: 30, lat: 24}, {lon: 31, lat: 28}
+          ]
+        },
+        {
+          name: 'India',
+          color: '#4a7c3a',
+          points: [
+            {lon: 68, lat: 24}, {lon: 72, lat: 22}, {lon: 76, lat: 20},
+            {lon: 80, lat: 18}, {lon: 84, lat: 16}, {lon: 88, lat: 14},
+            {lon: 92, lat: 12}, {lon: 96, lat: 10}, {lon: 98, lat: 8},
+            {lon: 96, lat: 6}, {lon: 92, lat: 8}, {lon: 88, lat: 10},
+            {lon: 84, lat: 12}, {lon: 80, lat: 14}, {lon: 76, lat: 16},
+            {lon: 72, lat: 18}, {lon: 68, lat: 20}, {lon: 68, lat: 24}
+          ]
+        },
+        {
+          name: 'Southeast Asia',
+          color: '#4a7c3a',
+          points: [
+            {lon: 95, lat: 28}, {lon: 100, lat: 26}, {lon: 105, lat: 24},
+            {lon: 110, lat: 22}, {lon: 115, lat: 20}, {lon: 120, lat: 18},
+            {lon: 124, lat: 14}, {lon: 126, lat: 10}, {lon: 125, lat: 6},
+            {lon: 120, lat: 8}, {lon: 115, lat: 10}, {lon: 110, lat: 12},
+            {lon: 105, lat: 14}, {lon: 100, lat: 16}, {lon: 98, lat: 18},
+            {lon: 96, lat: 22}, {lon: 95, lat: 26}
+          ]
+        },
+        {
+          name: 'Japan',
+          color: '#4a7c3a',
+          points: [
+            {lon: 130, lat: 34}, {lon: 133, lat: 33}, {lon: 136, lat: 36},
+            {lon: 138, lat: 38}, {lon: 140, lat: 40}, {lon: 141, lat: 42},
+            {lon: 142, lat: 45}, {lon: 143, lat: 43}, {lon: 142, lat: 41},
+            {lon: 141, lat: 39}, {lon: 140, lat: 37}, {lon: 138, lat: 35},
+            {lon: 136, lat: 33}, {lon: 134, lat: 32}, {lon: 132, lat: 33}
+          ]
+        },
+        {
+          name: 'Australia',
+          color: '#8b7355',
+          points: [
+            {lon: 113, lat: -18}, {lon: 116, lat: -20}, {lon: 119, lat: -23},
+            {lon: 122, lat: -26}, {lon: 125, lat: -29}, {lon: 128, lat: -32},
+            {lon: 131, lat: -34}, {lon: 134, lat: -35}, {lon: 137, lat: -36},
+            {lon: 140, lat: -37}, {lon: 144, lat: -38}, {lon: 147, lat: -40},
+            {lon: 150, lat: -42}, {lon: 152, lat: -43}, {lon: 153, lat: -41},
+            {lon: 154, lat: -39}, {lon: 155, lat: -37}, {lon: 156, lat: -35},
+            {lon: 157, lat: -33}, {lon: 158, lat: -31}, {lon: 157, lat: -29},
+            {lon: 156, lat: -27}, {lon: 154, lat: -25}, {lon: 152, lat: -23},
+            {lon: 150, lat: -21}, {lon: 147, lat: -19}, {lon: 144, lat: -17},
+            {lon: 141, lat: -15}, {lon: 138, lat: -14}, {lon: 135, lat: -13},
+            {lon: 132, lat: -13}, {lon: 129, lat: -14}, {lon: 126, lat: -15},
+            {lon: 123, lat: -16}, {lon: 120, lat: -17}, {lon: 117, lat: -18}
+          ]
+        },
+        {
+          name: 'New Zealand',
+          color: '#4a7c3a',
+          points: [
+            {lon: 166, lat: -46}, {lon: 168, lat: -44}, {lon: 170, lat: -43},
+            {lon: 172, lat: -41}, {lon: 174, lat: -39}, {lon: 176, lat: -37},
+            {lon: 178, lat: -36}, {lon: 177, lat: -38}, {lon: 175, lat: -40},
+            {lon: 173, lat: -42}, {lon: 171, lat: -44}, {lon: 169, lat: -46}
+          ]
+        },
+        {
+          name: 'Greenland',
+          color: '#e0e8f0',
+          points: [
+            {lon: -70, lat: 83}, {lon: -60, lat: 82}, {lon: -50, lat: 81},
+            {lon: -40, lat: 80}, {lon: -30, lat: 78}, {lon: -25, lat: 76},
+            {lon: -20, lat: 74}, {lon: -15, lat: 72}, {lon: -18, lat: 70},
+            {lon: -22, lat: 68}, {lon: -26, lat: 66}, {lon: -30, lat: 65},
+            {lon: -35, lat: 63}, {lon: -40, lat: 62}, {lon: -45, lat: 61},
+            {lon: -50, lat: 60}, {lon: -55, lat: 62}, {lon: -60, lat: 64},
+            {lon: -65, lat: 66}, {lon: -70, lat: 68}, {lon: -72, lat: 70},
+            {lon: -74, lat: 72}, {lon: -75, lat: 74}, {lon: -73, lat: 76},
+            {lon: -71, lat: 78}, {lon: -70, lat: 80}
+          ]
+        },
+        {
+          name: 'Iceland',
+          color: '#4a7c3a',
+          points: [
+            {lon: -24, lat: 66}, {lon: -22, lat: 66}, {lon: -20, lat: 65},
+            {lon: -18, lat: 64}, {lon: -16, lat: 63}, {lon: -14, lat: 64},
+            {lon: -13, lat: 65}, {lon: -15, lat: 66}, {lon: -18, lat: 66},
+            {lon: -20, lat: 66}, {lon: -22, lat: 66}
+          ]
+        }
+      ];
+    },
+    
+    _addTerrainAndLakes(ctx, width, height) {
+      ctx.fillStyle = 'rgba(139, 115, 85, 0.3)';
+      const mountains = [
+        {lon: -117, lat: 40, size: 30},
+        {lon: -105, lat: 39, size: 25},
+        {lon: -110, lat: 45, size: 20},
+        {lon: -90, lat: 35, size: 15},
+        {lon: 5, lat: 46, size: 20},
+        {lon: 10, lat: 47, size: 18},
+        {lon: 15, lat: 46, size: 15},
+        {lon: 8, lat: 45, size: 12},
+        {lon: 5, lat: 45, size: 10},
+        {lon: 38, lat: 2, size: 25},
+        {lon: 32, lat: 5, size: 20},
+        {lon: 42, lat: 0, size: 18},
+        {lon: 25, lat: 15, size: 15},
+        {lon: 35, lat: 35, size: 20},
+        {lon: 73, lat: 35, size: 30},
+        {lon: 80, lat: 28, size: 25},
+        {lon: 87, lat: 35, size: 28},
+        {lon: 95, lat: 32, size: 20},
+        {lon: 105, lat: 30, size: 18},
+        {lon: 110, lat: 35, size: 15},
+        {lon: 118, lat: 36, size: 12},
+        {lon: 120, lat: 32, size: 10},
+        {lon: -70, lat: -10, size: 18},
+        {lon: -65, lat: -15, size: 15},
+        {lon: -60, lat: -20, size: 12},
+        {lon: -147, lat: 65, size: 20}
+      ];
       
-      for (let i = 0; i < 500; i++) {
-        const x = Math.random() * width;
-        const y = Math.random() * height;
-        const size = Math.random() * 3 + 1;
+      mountains.forEach(m => {
+        const x = this._lonToX(m.lon, width);
+        const y = this._latToY(m.lat, height);
+        
+        for (let i = 0; i < m.size * 3; i++) {
+          const offsetX = (Math.random() - 0.5) * m.size * 4;
+          const offsetY = (Math.random() - 0.5) * m.size * 3;
+          const size = Math.random() * 5 + 2;
+          
+          ctx.beginPath();
+          ctx.arc(x + offsetX, y + offsetY, size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+      
+      ctx.fillStyle = '#1a68a0';
+      const lakes = [
+        {lon: -82, lat: 45, size: 8},
+        {lon: -78, lat: 43, size: 10},
+        {lon: -74, lat: 44, size: 6},
+        {lon: -80, lat: 42, size: 5},
+        {lon: -85, lat: 46, size: 4},
+        {lon: 5, lat: 47, size: 4},
+        {lon: 12, lat: 46, size: 3},
+        {lon: 30, lat: 45, size: 5}
+      ];
+      
+      lakes.forEach(l => {
+        const x = this._lonToX(l.lon, width);
+        const y = this._latToY(l.lat, height);
         
         ctx.beginPath();
-        ctx.arc(x, y, size, 0, Math.PI * 2);
+        ctx.ellipse(x, y, l.size * 2, l.size, Math.random() * Math.PI, 0, Math.PI * 2);
         ctx.fill();
-      }
-      
-      ctx.fillStyle = 'rgba(100, 150, 200, 0.1)';
-      for (let i = 0; i < 200; i++) {
-        const x = Math.random() * width;
-        const y = Math.random() * height;
-        const size = Math.random() * 8 + 2;
-        
-        ctx.beginPath();
-        ctx.arc(x, y, size, 0, Math.PI * 2);
-        ctx.fill();
-      }
+      });
     },
     
     _createNightSide() {
@@ -449,33 +516,34 @@ export default {
       canvas.height = height;
       const ctx = canvas.getContext('2d');
       
-      ctx.fillStyle = 'rgba(0, 0, 30, 0.9)';
+      ctx.fillStyle = 'rgba(0, 0, 20, 0.95)';
       ctx.fillRect(0, 0, width, height);
       
-      const cities = this._getCityLocations(width, height);
+      const cities = this._getMajorCities(width, height);
       
       cities.forEach(city => {
-        const intensity = city.population / 20;
-        const radius = Math.min(intensity * 2, 15);
+        const intensity = city.population;
+        const radius = Math.min(intensity * 1.5, 20);
         
         const glowGradient = ctx.createRadialGradient(
           city.x, city.y, 0,
-          city.x, city.y, radius * 3
+          city.x, city.y, radius * 4
         );
-        glowGradient.addColorStop(0, `rgba(255, 230, 150, ${0.3 + intensity * 0.02})`);
-        glowGradient.addColorStop(0.3, `rgba(255, 200, 100, ${0.15 + intensity * 0.01})`);
+        glowGradient.addColorStop(0, `rgba(255, 240, 200, ${0.4 + intensity * 0.015})`);
+        glowGradient.addColorStop(0.2, `rgba(255, 220, 150, ${0.25 + intensity * 0.01})`);
+        glowGradient.addColorStop(0.5, `rgba(255, 200, 100, ${0.15 + intensity * 0.005})`);
         glowGradient.addColorStop(1, 'rgba(255, 180, 50, 0)');
         
         ctx.fillStyle = glowGradient;
-        ctx.fillRect(city.x - radius * 3, city.y - radius * 3, radius * 6, radius * 6);
+        ctx.fillRect(city.x - radius * 4, city.y - radius * 4, radius * 8, radius * 8);
         
         const centerGradient = ctx.createRadialGradient(
           city.x, city.y, 0,
           city.x, city.y, radius
         );
-        centerGradient.addColorStop(0, `rgba(255, 255, 200, ${0.6 + intensity * 0.03})`);
-        centerGradient.addColorStop(0.5, `rgba(255, 230, 150, ${0.4 + intensity * 0.02})`);
-        centerGradient.addColorStop(1, `rgba(255, 200, 100, 0)`);
+        centerGradient.addColorStop(0, `rgba(255, 255, 220, ${0.7 + intensity * 0.02})`);
+        centerGradient.addColorStop(0.4, `rgba(255, 240, 180, ${0.5 + intensity * 0.015})`);
+        centerGradient.addColorStop(1, `rgba(255, 220, 120, 0)`);
         
         ctx.fillStyle = centerGradient;
         ctx.beginPath();
@@ -486,7 +554,7 @@ export default {
       return canvas;
     },
     
-    _getCityLocations(width, height) {
+    _getMajorCities(width, height) {
       const toX = lon => (lon + 180) * width / 360;
       const toY = lat => (90 - lat) * height / 180;
       
@@ -497,14 +565,21 @@ export default {
         {x: toX(-95), y: toY(29.7), population: 12},
         {x: toX(-122), y: toY(37.7), population: 14},
         {x: toX(-71), y: toY(42.3), population: 12},
+        {x: toX(-79), y: toY(43.6), population: 11},
+        {x: toX(-112), y: toY(33.4), population: 10},
+        {x: toX(-86), y: toY(39.7), population: 9},
+        {x: toX(-96), y: toY(32.7), population: 8},
         
         {x: toX(2.3), y: toY(48.8), population: 18},
         {x: toX(-0.1), y: toY(51.5), population: 19},
         {x: toX(13.4), y: toY(52.5), population: 17},
         {x: toX(12.5), y: toY(41.9), population: 14},
-        {x: toX(2.2), y: toY(48.8), population: 15},
         {x: toX(4.8), y: toY(52.3), population: 12},
         {x: toX(6.1), y: toY(49.6), population: 10},
+        {x: toX(2.2), y: toY(48.8), population: 15},
+        {x: toX(11.5), y: toY(48.1), population: 9},
+        {x: toX(9.1), y: toY(45.4), population: 8},
+        {x: toX(3.7), y: toY(51.0), population: 7},
         
         {x: toX(116.4), y: toY(39.9), population: 25},
         {x: toX(121.4), y: toY(31.2), population: 28},
@@ -517,15 +592,24 @@ export default {
         {x: toX(77.2), y: toY(28.6), population: 20},
         {x: toX(72.8), y: toY(19), population: 18},
         {x: toX(88.3), y: toY(22.5), population: 12},
+        {x: toX(106.8), y: toY(10.8), population: 11},
+        {x: toX(104.9), y: toY(1.3), population: 10},
+        {x: toX(90.4), y: toY(23.8), population: 9},
+        {x: toX(113.5), y: toY(22.2), population: 8},
+        {x: toX(120.9), y: toY(31.2), population: 7},
+        {x: toX(118.7), y: toY(32.0), population: 6},
         
         {x: toX(151.2), y: toY(-33.8), population: 12},
         {x: toX(144.9), y: toY(-37.8), population: 10},
+        {x: toX(153.0), y: toY(-27.4), population: 6},
         {x: toX(174.7), y: toY(-36.8), population: 6},
         
         {x: toX(31.2), y: toY(30), population: 15},
         {x: toX(35.5), y: toY(33.5), population: 12},
         {x: toX(46.6), y: toY(24.7), population: 10},
         {x: toX(55.2), y: toY(25.2), population: 8},
+        {x: toX(51.5), y: toY(25.3), population: 7},
+        {x: toX(58.3), y: toY(23.6), population: 6},
         
         {x: toX(-43.2), y: toY(-22.9), population: 12},
         {x: toX(-46.6), y: toY(-23.5), population: 10},
@@ -533,15 +617,19 @@ export default {
         {x: toX(-74), y: toY(4.6), population: 10},
         {x: toX(-58.3), y: toY(-34.6), population: 11},
         {x: toX(-77), y: toY(-12), population: 9},
+        {x: toX(-38.5), y: toY(-12.9), population: 8},
+        {x: toX(-79.0), y: toY(-1.8), population: 7},
         
         {x: toX(37.6), y: toY(55.7), population: 18},
         {x: toX(30.5), y: toY(59.9), population: 10},
         {x: toX(49.2), y: toY(55.7), population: 8},
         {x: toX(82.9), y: toY(55), population: 6},
+        {x: toX(65.5), y: toY(57.1), population: 5},
         
         {x: toX(28), y: toY(-26.2), population: 8},
         {x: toX(18.4), y: toY(-33.9), population: 7},
         {x: toX(3.3), y: toY(6.4), population: 6},
+        {x: toX(2.9), y: toY(6.5), population: 5}
       ];
     },
     
@@ -550,7 +638,6 @@ export default {
       const lightGeometry = new THREE.BufferGeometry();
       const lightPositions = [];
       const lightColors = [];
-      const lightSizes = [];
       
       const cities = [
         {lon: -74, lat: 40.7, intensity: 1.0},
@@ -567,10 +654,7 @@ export default {
         {lon: 151.2, lat: -33.8, intensity: 0.75},
         {lon: -43.2, lat: -22.9, intensity: 0.85},
         {lon: 31.2, lat: 30, intensity: 0.8},
-        {lon: 100.5, lat: 13.7, intensity: 0.75},
-        {lon: 4.8, lat: 52.3, intensity: 0.7},
-        {lon: 12.5, lat: 41.9, intensity: 0.75},
-        {lon: 28, lat: -26.2, intensity: 0.65},
+        {lon: 100.5, lat: 13.7, intensity: 0.75}
       ];
       
       cities.forEach(city => {
@@ -582,49 +666,29 @@ export default {
         const y = radius * Math.cos(phi);
         const z = radius * Math.sin(phi) * Math.sin(theta);
         
-        for (let i = 0; i < 10; i++) {
-          const offset = (Math.random() - 0.5) * 0.01;
+        for (let i = 0; i < 20; i++) {
+          const offset = (Math.random() - 0.5) * 0.015;
           lightPositions.push(x + offset, y + offset, z + offset);
           
-          const brightness = 0.7 + Math.random() * 0.3;
+          const brightness = 0.6 + Math.random() * 0.4;
           lightColors.push(
             brightness * city.intensity,
             brightness * 0.9 * city.intensity,
-            brightness * 0.6 * city.intensity
+            brightness * 0.5 * city.intensity
           );
-          lightSizes.push(0.005 + Math.random() * 0.01);
         }
       });
       
       lightGeometry.setAttribute('position', new THREE.Float32BufferAttribute(lightPositions, 3));
       lightGeometry.setAttribute('color', new THREE.Float32BufferAttribute(lightColors, 3));
-      lightGeometry.setAttribute('size', new THREE.Float32BufferAttribute(lightSizes, 1));
       
-      const lightMaterial = new THREE.ShaderMaterial({
-        uniforms: {},
-        vertexShader: `
-          attribute float size;
-          attribute vec3 color;
-          varying vec3 vColor;
-          void main() {
-            vColor = color;
-            vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
-            gl_PointSize = size * (300.0 / -mvPosition.z);
-            gl_Position = projectionMatrix * mvPosition;
-          }
-        `,
-        fragmentShader: `
-          varying vec3 vColor;
-          void main() {
-            float dist = length(gl_PointCoord - vec2(0.5));
-            if (dist > 0.5) discard;
-            float alpha = 1.0 - smoothstep(0.0, 0.5, dist);
-            gl_FragColor = vec4(vColor, alpha * 0.8);
-          }
-        `,
-        transparent: true,
+      const lightMaterial = new THREE.PointsMaterial({
+        size: 0.02,
         vertexColors: true,
-        blending: THREE.AdditiveBlending
+        transparent: true,
+        opacity: 0.9,
+        blending: THREE.AdditiveBlending,
+        sizeAttenuation: true
       });
       
       three.cityLights = new THREE.Points(lightGeometry, lightMaterial);
@@ -634,30 +698,28 @@ export default {
     
     _createAtmosphere() {
       const three = this._three;
-      const atmosphereGeometry = new THREE.SphereGeometry(1.02, 64, 64);
+      const atmosphereGeometry = new THREE.SphereGeometry(1.015, 64, 64);
       
-      const atmosphereMaterial = new THREE.ShaderMaterial({
-        vertexShader: `
-          varying vec3 vNormal;
-          void main() {
-            vNormal = normalize(normalMatrix * normal);
-            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-          }
-        `,
-        fragmentShader: `
-          varying vec3 vNormal;
-          void main() {
-            float intensity = pow(0.7 - dot(vNormal, vec3(0.0, 0.0, 1.0)), 2.0);
-            gl_FragColor = vec4(0.3, 0.6, 1.0, 1.0) * intensity * 0.5;
-          }
-        `,
-        blending: THREE.AdditiveBlending,
-        side: THREE.BackSide,
-        transparent: true
+      const atmosphereMaterial = new THREE.MeshBasicMaterial({
+        color: 0x4488ff,
+        transparent: true,
+        opacity: 0.08,
+        side: THREE.BackSide
       });
       
       three.atmosphere = new THREE.Mesh(atmosphereGeometry, atmosphereMaterial);
       three.scene.add(three.atmosphere);
+      
+      const glowGeometry = new THREE.SphereGeometry(1.03, 64, 64);
+      const glowMaterial = new THREE.MeshBasicMaterial({
+        color: 0x2266cc,
+        transparent: true,
+        opacity: 0.04,
+        side: THREE.BackSide
+      });
+      
+      const glowMesh = new THREE.Mesh(glowGeometry, glowMaterial);
+      three.scene.add(glowMesh);
     },
     
     _updateDayNightCycle() {
@@ -670,7 +732,8 @@ export default {
       
       three.nightSide.rotation.y = nightRotation;
       
-      const nightOpacity = 0.7 + 0.1 * Math.sin(Date.now() * 0.001);
+      const time = Date.now() * 0.001;
+      const nightOpacity = 0.75 + 0.05 * Math.sin(time);
       if (three.nightSide.material) {
         three.nightSide.material.opacity = nightOpacity;
       }
