@@ -133,6 +133,12 @@ export default {
     bus.on('line-color', this.syncLineColor);
     this.overlayManager = createOverlayManager();
   },
+  mounted() {
+    const canvas = document.querySelector('#canvas');
+    if (canvas) {
+      canvas.style.visibility = 'hidden';
+    }
+  },
   beforeUnmount() {
     debugger;
     this.overlayManager.dispose();
