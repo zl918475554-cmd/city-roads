@@ -221,42 +221,61 @@ export default {
           name: 'North America',
           color: '#4a7c3a',
           points: [
-            {lon: -170, lat: 65}, {lon: -168, lat: 60}, {lon: -165, lat: 55},
-            {lon: -160, lat: 50}, {lon: -155, lat: 45}, {lon: -150, lat: 40},
-            {lon: -145, lat: 35}, {lon: -140, lat: 30}, {lon: -135, lat: 25},
-            {lon: -130, lat: 20}, {lon: -125, lat: 15}, {lon: -120, lat: 10},
-            {lon: -115, lat: 5}, {lon: -110, lat: 0}, {lon: -105, lat: -5},
-            {lon: -100, lat: -10}, {lon: -95, lat: -15}, {lon: -90, lat: -20},
-            {lon: -85, lat: -25}, {lon: -80, lat: -30}, {lon: -75, lat: -35},
-            {lon: -70, lat: -40}, {lon: -65, lat: -45}, {lon: -60, lat: -50},
-            {lon: -55, lat: -55}, {lon: -50, lat: -55}, {lon: -45, lat: -50},
-            {lon: -40, lat: -45}, {lon: -35, lat: -40}, {lon: -30, lat: -35},
-            {lon: -25, lat: -30}, {lon: -20, lat: -25}, {lon: -15, lat: -20},
-            {lon: -10, lat: -15}, {lon: -5, lat: -10}, {lon: 0, lat: -5},
-            {lon: 5, lat: 0}, {lon: 10, lat: 5}, {lon: 15, lat: 10},
-            {lon: 20, lat: 15}, {lon: 25, lat: 20}, {lon: 30, lat: 25},
-            {lon: 35, lat: 30}, {lon: 40, lat: 35}, {lon: 45, lat: 40},
-            {lon: 50, lat: 45}, {lon: 55, lat: 50}, {lon: 60, lat: 55},
-            {lon: 65, lat: 60}, {lon: 70, lat: 65}, {lon: 75, lat: 70},
-            {lon: 80, lat: 75}, {lon: 85, lat: 80}, {lon: 90, lat: 85},
-            {lon: -180, lat: 85}, {lon: -175, lat: 80}, {lon: -170, lat: 75},
-            {lon: -168, lat: 70}
+            {lon: -170, lat: 68}, {lon: -165, lat: 65}, {lon: -160, lat: 62},
+            {lon: -155, lat: 59}, {lon: -150, lat: 56}, {lon: -145, lat: 53},
+            {lon: -140, lat: 50}, {lon: -135, lat: 48}, {lon: -130, lat: 46},
+            {lon: -125, lat: 48}, {lon: -123, lat: 40}, {lon: -118, lat: 34},
+            {lon: -114, lat: 32}, {lon: -111, lat: 31}, {lon: -107, lat: 31},
+            {lon: -104, lat: 29}, {lon: -100, lat: 25}, {lon: -97, lat: 26},
+            {lon: -95, lat: 29}, {lon: -94, lat: 29}, {lon: -88, lat: 30},
+            {lon: -83, lat: 25}, {lon: -81, lat: 25}, {lon: -80, lat: 30},
+            {lon: -70, lat: 40}, {lon: -65, lat: 45}, {lon: -60, lat: 50},
+            {lon: -55, lat: 55}, {lon: -50, lat: 60}, {lon: -45, lat: 62},
+            {lon: -45, lat: 65}, {lon: -50, lat: 68}, {lon: -55, lat: 70},
+            {lon: -60, lat: 72}, {lon: -65, lat: 74}, {lon: -70, lat: 75},
+            {lon: -75, lat: 76}, {lon: -80, lat: 77}, {lon: -85, lat: 78},
+            {lon: -90, lat: 79}, {lon: -95, lat: 80}, {lon: -100, lat: 80},
+            {lon: -105, lat: 79}, {lon: -110, lat: 78}, {lon: -115, lat: 77},
+            {lon: -120, lat: 76}, {lon: -125, lat: 75}, {lon: -130, lat: 74},
+            {lon: -135, lat: 73}, {lon: -140, lat: 72}, {lon: -145, lat: 71},
+            {lon: -150, lat: 70}, {lon: -155, lat: 69}, {lon: -160, lat: 68},
+            {lon: -165, lat: 68}
+          ]
+        },
+        {
+          name: 'Central America',
+          color: '#3d6b2e',
+          points: [
+            {lon: -117, lat: 32}, {lon: -114, lat: 32}, {lon: -111, lat: 31},
+            {lon: -107, lat: 31}, {lon: -104, lat: 29}, {lon: -100, lat: 25},
+            {lon: -97, lat: 26}, {lon: -95, lat: 29}, {lon: -94, lat: 29},
+            {lon: -88, lat: 30}, {lon: -83, lat: 25}, {lon: -81, lat: 25},
+            {lon: -77, lat: 22}, {lon: -72, lat: 12}, {lon: -70, lat: 8},
+            {lon: -75, lat: 10}, {lon: -78, lat: 12}, {lon: -82, lat: 14},
+            {lon: -85, lat: 10}, {lon: -88, lat: 13}, {lon: -90, lat: 15},
+            {lon: -92, lat: 16}, {lon: -95, lat: 18}, {lon: -98, lat: 20},
+            {lon: -100, lat: 22}, {lon: -103, lat: 25}, {lon: -106, lat: 28},
+            {lon: -109, lat: 31}, {lon: -112, lat: 32}, {lon: -115, lat: 32}
           ]
         },
         {
           name: 'South America',
           color: '#3d6b2e',
           points: [
-            {lon: -80, lat: 12}, {lon: -78, lat: 5}, {lon: -75, lat: 0},
-            {lon: -70, lat: -5}, {lon: -68, lat: -10}, {lon: -66, lat: -15},
-            {lon: -64, lat: -20}, {lon: -62, lat: -25}, {lon: -60, lat: -30},
-            {lon: -58, lat: -35}, {lon: -56, lat: -40}, {lon: -54, lat: -45},
-            {lon: -52, lat: -50}, {lon: -50, lat: -55}, {lon: -55, lat: -55},
-            {lon: -60, lat: -52}, {lon: -65, lat: -50}, {lon: -70, lat: -48},
-            {lon: -75, lat: -45}, {lon: -78, lat: -40}, {lon: -80, lat: -35},
-            {lon: -82, lat: -30}, {lon: -84, lat: -25}, {lon: -86, lat: -20},
-            {lon: -88, lat: -15}, {lon: -86, lat: -10}, {lon: -84, lat: -5},
-            {lon: -82, lat: 0}, {lon: -80, lat: 5}, {lon: -78, lat: 10}
+            {lon: -82, lat: 12}, {lon: -80, lat: 8}, {lon: -78, lat: 5},
+            {lon: -75, lat: 2}, {lon: -72, lat: 0}, {lon: -70, lat: -2},
+            {lon: -68, lat: -5}, {lon: -66, lat: -8}, {lon: -64, lat: -12},
+            {lon: -62, lat: -15}, {lon: -60, lat: -18}, {lon: -58, lat: -22},
+            {lon: -56, lat: -26}, {lon: -54, lat: -30}, {lon: -53, lat: -34},
+            {lon: -52, lat: -38}, {lon: -53, lat: -42}, {lon: -55, lat: -46},
+            {lon: -58, lat: -50}, {lon: -62, lat: -52}, {lon: -65, lat: -54},
+            {lon: -68, lat: -55}, {lon: -70, lat: -53}, {lon: -72, lat: -50},
+            {lon: -74, lat: -47}, {lon: -76, lat: -44}, {lon: -75, lat: -40},
+            {lon: -74, lat: -36}, {lon: -73, lat: -32}, {lon: -72, lat: -28},
+            {lon: -71, lat: -24}, {lon: -70, lat: -20}, {lon: -71, lat: -16},
+            {lon: -73, lat: -12}, {lon: -75, lat: -8}, {lon: -77, lat: -5},
+            {lon: -79, lat: -2}, {lon: -80, lat: 2}, {lon: -81, lat: 5},
+            {lon: -82, lat: 8}
           ]
         },
         {
@@ -264,48 +283,69 @@ export default {
           color: '#4a7c3a',
           points: [
             {lon: -10, lat: 36}, {lon: -5, lat: 43}, {lon: 0, lat: 51},
-            {lon: 5, lat: 60}, {lon: 10, lat: 65}, {lon: 15, lat: 70},
-            {lon: 20, lat: 75}, {lon: 30, lat: 78}, {lon: 40, lat: 75},
-            {lon: 50, lat: 72}, {lon: 55, lat: 68}, {lon: 60, lat: 65},
-            {lon: 58, lat: 60}, {lon: 55, lat: 55}, {lon: 50, lat: 50},
-            {lon: 45, lat: 45}, {lon: 40, lat: 40}, {lon: 35, lat: 36},
-            {lon: 30, lat: 32}, {lon: 25, lat: 28}, {lon: 20, lat: 25},
-            {lon: 15, lat: 22}, {lon: 10, lat: 20}, {lon: 5, lat: 18},
-            {lon: 0, lat: 16}, {lon: -5, lat: 14}, {lon: -8, lat: 20},
-            {lon: -10, lat: 28}, {lon: -9, lat: 32}
+            {lon: 3, lat: 61}, {lon: 10, lat: 64}, {lon: 15, lat: 68},
+            {lon: 20, lat: 71}, {lon: 25, lat: 74}, {lon: 30, lat: 76},
+            {lon: 35, lat: 75}, {lon: 40, lat: 74}, {lon: 45, lat: 72},
+            {lon: 50, lat: 70}, {lon: 55, lat: 68}, {lon: 60, lat: 66},
+            {lon: 58, lat: 62}, {lon: 55, lat: 58}, {lon: 50, lat: 54},
+            {lon: 45, lat: 50}, {lon: 40, lat: 46}, {lon: 36, lat: 42},
+            {lon: 32, lat: 38}, {lon: 28, lat: 34}, {lon: 23, lat: 32},
+            {lon: 18, lat: 30}, {lon: 13, lat: 28}, {lon: 8, lat: 28},
+            {lon: 3, lat: 30}, {lon: -2, lat: 32}, {lon: -5, lat: 34},
+            {lon: -8, lat: 36}
+          ]
+        },
+        {
+          name: 'British Isles',
+          color: '#4a7c3a',
+          points: [
+            {lon: -10, lat: 54}, {lon: -8, lat: 56}, {lon: -5, lat: 58},
+            {lon: -2, lat: 60}, {lon: -1, lat: 58}, {lon: -3, lat: 56},
+            {lon: -5, lat: 54}, {lon: -7, lat: 52}, {lon: -10, lat: 53}
           ]
         },
         {
           name: 'Africa',
           color: '#3d6b2e',
           points: [
-            {lon: -17, lat: 28}, {lon: -15, lat: 20}, {lon: -12, lat: 15},
-            {lon: -8, lat: 10}, {lon: -5, lat: 5}, {lon: -2, lat: 0},
+            {lon: -17, lat: 21}, {lon: -15, lat: 15}, {lon: -12, lat: 10},
+            {lon: -8, lat: 6}, {lon: -5, lat: 2}, {lon: -2, lat: -2},
             {lon: 3, lat: -5}, {lon: 8, lat: -10}, {lon: 12, lat: -15},
-            {lon: 17, lat: -20}, {lon: 22, lat: -25}, {lon: 27, lat: -30},
-            {lon: 32, lat: -35}, {lon: 37, lat: -35}, {lon: 42, lat: -30},
-            {lon: 47, lat: -25}, {lon: 51, lat: -20}, {lon: 55, lat: -15},
-            {lon: 58, lat: -10}, {lon: 62, lat: -5}, {lon: 65, lat: 0},
-            {lon: 62, lat: 5}, {lon: 58, lat: 10}, {lon: 55, lat: 12},
-            {lon: 52, lat: 15}, {lon: 48, lat: 18}, {lon: 44, lat: 20},
-            {lon: 40, lat: 22}, {lon: 36, lat: 25}, {lon: 32, lat: 28},
-            {lon: 28, lat: 30}, {lon: 24, lat: 32}, {lon: 20, lat: 34},
-            {lon: 16, lat: 36}, {lon: 12, lat: 36}, {lon: 8, lat: 35},
-            {lon: 4, lat: 34}, {lon: 0, lat: 32}, {lon: -4, lat: 30},
-            {lon: -8, lat: 28}, {lon: -12, lat: 28}
+            {lon: 17, lat: -20}, {lon: 22, lat: -25}, {lon: 25, lat: -28},
+            {lon: 28, lat: -32}, {lon: 30, lat: -34}, {lon: 32, lat: -35},
+            {lon: 34, lat: -34}, {lon: 36, lat: -32}, {lon: 38, lat: -30},
+            {lon: 40, lat: -26}, {lon: 42, lat: -22}, {lon: 44, lat: -18},
+            {lon: 46, lat: -14}, {lon: 48, lat: -10}, {lon: 50, lat: -6},
+            {lon: 51, lat: -2}, {lon: 50, lat: 2}, {lon: 48, lat: 6},
+            {lon: 45, lat: 10}, {lon: 42, lat: 14}, {lon: 38, lat: 18},
+            {lon: 35, lat: 22}, {lon: 32, lat: 26}, {lon: 28, lat: 28},
+            {lon: 24, lat: 30}, {lon: 20, lat: 32}, {lon: 16, lat: 33},
+            {lon: 12, lat: 34}, {lon: 8, lat: 35}, {lon: 5, lat: 34},
+            {lon: 2, lat: 32}, {lon: -2, lat: 30}, {lon: -5, lat: 28},
+            {lon: -8, lat: 26}, {lon: -10, lat: 24}, {lon: -15, lat: 22}
+          ]
+        },
+        {
+          name: 'Madagascar',
+          color: '#3d6b2e',
+          points: [
+            {lon: 43, lat: -12}, {lon: 45, lat: -15}, {lon: 47, lat: -18},
+            {lon: 48, lat: -22}, {lon: 47, lat: -25}, {lon: 45, lat: -26},
+            {lon: 43, lat: -23}, {lon: 42, lat: -20}, {lon: 42, lat: -17},
+            {lon: 43, lat: -14}
           ]
         },
         {
           name: 'Asia',
           color: '#4a7c3a',
           points: [
-            {lon: 25, lat: 40}, {lon: 30, lat: 45}, {lon: 35, lat: 50},
+            {lon: 26, lat: 41}, {lon: 30, lat: 46}, {lon: 35, lat: 50},
             {lon: 40, lat: 55}, {lon: 45, lat: 60}, {lon: 50, lat: 65},
-            {lon: 55, lat: 70}, {lon: 60, lat: 72}, {lon: 70, lat: 75},
-            {lon: 80, lat: 78}, {lon: 90, lat: 80}, {lon: 100, lat: 80},
-            {lon: 110, lat: 78}, {lon: 120, lat: 75}, {lon: 130, lat: 72},
-            {lon: 140, lat: 70}, {lon: 150, lat: 68}, {lon: 160, lat: 65},
-            {lon: 170, lat: 62}, {lon: 180, lat: 60}, {lon: 175, lat: 55},
+            {lon: 55, lat: 69}, {lon: 60, lat: 70}, {lon: 70, lat: 72},
+            {lon: 80, lat: 75}, {lon: 90, lat: 78}, {lon: 100, lat: 78},
+            {lon: 110, lat: 76}, {lon: 120, lat: 73}, {lon: 130, lat: 70},
+            {lon: 140, lat: 68}, {lon: 150, lat: 66}, {lon: 160, lat: 64},
+            {lon: 170, lat: 62}, {lon: 178, lat: 60}, {lon: 175, lat: 55},
             {lon: 170, lat: 50}, {lon: 165, lat: 45}, {lon: 160, lat: 40},
             {lon: 155, lat: 35}, {lon: 150, lat: 30}, {lon: 145, lat: 25},
             {lon: 140, lat: 20}, {lon: 135, lat: 15}, {lon: 130, lat: 10},
@@ -315,21 +355,21 @@ export default {
             {lon: 80, lat: 10}, {lon: 75, lat: 12}, {lon: 70, lat: 14},
             {lon: 65, lat: 16}, {lon: 60, lat: 18}, {lon: 55, lat: 20},
             {lon: 50, lat: 22}, {lon: 45, lat: 24}, {lon: 40, lat: 26},
-            {lon: 35, lat: 28}, {lon: 30, lat: 30}, {lon: 28, lat: 34},
-            {lon: 25, lat: 38}
+            {lon: 35, lat: 28}, {lon: 32, lat: 30}, {lon: 30, lat: 32},
+            {lon: 28, lat: 34}, {lon: 26, lat: 38}
           ]
         },
         {
           name: 'Arabian Peninsula',
           color: '#8b7355',
           points: [
-            {lon: 32, lat: 30}, {lon: 35, lat: 28}, {lon: 40, lat: 26},
-            {lon: 45, lat: 24}, {lon: 50, lat: 22}, {lon: 55, lat: 20},
-            {lon: 60, lat: 18}, {lon: 65, lat: 16}, {lon: 68, lat: 12},
-            {lon: 70, lat: 8}, {lon: 65, lat: 6}, {lon: 60, lat: 8},
+            {lon: 34, lat: 31}, {lon: 37, lat: 29}, {lon: 42, lat: 27},
+            {lon: 47, lat: 25}, {lon: 52, lat: 23}, {lon: 57, lat: 21},
+            {lon: 62, lat: 19}, {lon: 65, lat: 16}, {lon: 67, lat: 13},
+            {lon: 68, lat: 9}, {lon: 65, lat: 7}, {lon: 60, lat: 8},
             {lon: 55, lat: 10}, {lon: 50, lat: 12}, {lon: 45, lat: 14},
             {lon: 40, lat: 16}, {lon: 35, lat: 18}, {lon: 32, lat: 20},
-            {lon: 30, lat: 24}, {lon: 31, lat: 28}
+            {lon: 31, lat: 24}, {lon: 32, lat: 28}, {lon: 33, lat: 31}
           ]
         },
         {
@@ -338,53 +378,23 @@ export default {
           points: [
             {lon: 68, lat: 24}, {lon: 72, lat: 22}, {lon: 76, lat: 20},
             {lon: 80, lat: 18}, {lon: 84, lat: 16}, {lon: 88, lat: 14},
-            {lon: 92, lat: 12}, {lon: 96, lat: 10}, {lon: 98, lat: 8},
-            {lon: 96, lat: 6}, {lon: 92, lat: 8}, {lon: 88, lat: 10},
-            {lon: 84, lat: 12}, {lon: 80, lat: 14}, {lon: 76, lat: 16},
-            {lon: 72, lat: 18}, {lon: 68, lat: 20}, {lon: 68, lat: 24}
+            {lon: 91, lat: 12}, {lon: 94, lat: 10}, {lon: 96, lat: 8},
+            {lon: 97, lat: 6}, {lon: 94, lat: 6}, {lon: 90, lat: 8},
+            {lon: 86, lat: 10}, {lon: 82, lat: 12}, {lon: 78, lat: 14},
+            {lon: 74, lat: 16}, {lon: 70, lat: 18}, {lon: 68, lat: 20},
+            {lon: 68, lat: 24}
           ]
         },
         {
-          name: 'Australia',
-          color: '#8b7355',
-          points: [
-            {lon: 113, lat: -18}, {lon: 116, lat: -20}, {lon: 119, lat: -23},
-            {lon: 122, lat: -26}, {lon: 125, lat: -29}, {lon: 128, lat: -32},
-            {lon: 131, lat: -34}, {lon: 134, lat: -35}, {lon: 137, lat: -36},
-            {lon: 140, lat: -37}, {lon: 144, lat: -38}, {lon: 147, lat: -40},
-            {lon: 150, lat: -42}, {lon: 152, lat: -43}, {lon: 153, lat: -41},
-            {lon: 154, lat: -39}, {lon: 155, lat: -37}, {lon: 156, lat: -35},
-            {lon: 157, lat: -33}, {lon: 158, lat: -31}, {lon: 157, lat: -29},
-            {lon: 156, lat: -27}, {lon: 154, lat: -25}, {lon: 152, lat: -23},
-            {lon: 150, lat: -21}, {lon: 147, lat: -19}, {lon: 144, lat: -17},
-            {lon: 141, lat: -15}, {lon: 138, lat: -14}, {lon: 135, lat: -13},
-            {lon: 132, lat: -13}, {lon: 129, lat: -14}, {lon: 126, lat: -15},
-            {lon: 123, lat: -16}, {lon: 120, lat: -17}, {lon: 117, lat: -18}
-          ]
-        },
-        {
-          name: 'Greenland',
-          color: '#e0e8f0',
-          points: [
-            {lon: -70, lat: 83}, {lon: -60, lat: 82}, {lon: -50, lat: 81},
-            {lon: -40, lat: 80}, {lon: -30, lat: 78}, {lon: -25, lat: 76},
-            {lon: -20, lat: 74}, {lon: -15, lat: 72}, {lon: -18, lat: 70},
-            {lon: -22, lat: 68}, {lon: -26, lat: 66}, {lon: -30, lat: 65},
-            {lon: -35, lat: 63}, {lon: -40, lat: 62}, {lon: -45, lat: 61},
-            {lon: -50, lat: 60}, {lon: -55, lat: 62}, {lon: -60, lat: 64},
-            {lon: -65, lat: 66}, {lon: -70, lat: 68}, {lon: -72, lat: 70},
-            {lon: -74, lat: 72}, {lon: -75, lat: 74}, {lon: -73, lat: 76},
-            {lon: -71, lat: 78}, {lon: -70, lat: 80}
-          ]
-        },
-        {
-          name: 'Iceland',
+          name: 'Southeast Asia',
           color: '#4a7c3a',
           points: [
-            {lon: -24, lat: 66}, {lon: -22, lat: 66}, {lon: -20, lat: 65},
-            {lon: -18, lat: 64}, {lon: -16, lat:  63}, {lon: -14, lat: 64},
-            {lon: -13, lat: 65}, {lon: -15, lat: 66}, {lon: -18, lat: 66},
-            {lon: -20, lat: 66}, {lon: -22, lat: 66}
+            {lon: 95, lat: 28}, {lon: 100, lat: 26}, {lon: 105, lat: 24},
+            {lon: 109, lat: 22}, {lon: 114, lat: 20}, {lon: 118, lat: 18},
+            {lon: 120, lat: 14}, {lon: 121, lat: 10}, {lon: 122, lat: 6},
+            {lon: 120, lat: 6}, {lon: 115, lat: 8}, {lon: 110, lat: 10},
+            {lon: 105, lat: 12}, {lon: 100, lat: 14}, {lon: 98, lat: 16},
+            {lon: 97, lat: 20}, {lon: 96, lat: 24}, {lon: 95, lat: 28}
           ]
         },
         {
@@ -399,13 +409,105 @@ export default {
           ]
         },
         {
+          name: 'Australia',
+          color: '#8b7355',
+          points: [
+            {lon: 114, lat: -17}, {lon: 117, lat: -20}, {lon: 120, lat: -23},
+            {lon: 123, lat: -26}, {lon: 126, lat: -29}, {lon: 129, lat: -32},
+            {lon: 132, lat: -34}, {lon: 135, lat: -35}, {lon: 138, lat: -36},
+            {lon: 141, lat: -37}, {lon: 145, lat: -38}, {lon: 148, lat: -40},
+            {lon: 151, lat: -42}, {lon: 153, lat: -43}, {lon: 154, lat: -41},
+            {lon: 155, lat: -39}, {lon: 156, lat: -37}, {lon: 157, lat: -35},
+            {lon: 158, lat: -33}, {lon: 157, lat: -31}, {lon: 156, lat: -29},
+            {lon: 154, lat: -27}, {lon: 152, lat: -25}, {lon: 150, lat: -23},
+            {lon: 147, lat: -21}, {lon: 144, lat: -19}, {lon: 141, lat: -17},
+            {lon: 138, lat: -15}, {lon: 135, lat: -14}, {lon: 132, lat: -13},
+            {lon: 129, lat: -13}, {lon: 126, lat: -14}, {lon: 123, lat: -15},
+            {lon: 120, lat: -16}, {lon: 117, lat: -17}, {lon: 114, lat: -17}
+          ]
+        },
+        {
           name: 'New Zealand',
           color: '#4a7c3a',
           points: [
-            {lon: 166, lat: -46}, {lon: 168, lat: -44}, {lon: 170, lat: -43},
-            {lon: 172, lat: -41}, {lon: 174, lat: -39}, {lon: 176, lat: -37},
-            {lon: 178, lat: -36}, {lon: 177, lat: -38}, {lon: 175, lat: -40},
-            {lon: 173, lat: -42}, {lon: 171, lat: -44}, {lon: 169, lat: -46}
+            {lon: 166, lat: -34}, {lon: 168, lat: -35}, {lon: 170, lat: -37},
+            {lon: 172, lat: -39}, {lon: 174, lat: -41}, {lon: 176, lat: -43},
+            {lon: 178, lat: -46}, {lon: 177, lat: -47}, {lon: 175, lat: -45},
+            {lon: 173, lat: -43}, {lon: 171, lat: -41}, {lon: 169, lat: -39},
+            {lon: 167, lat: -37}, {lon: 166, lat: -34}
+          ]
+        },
+        {
+          name: 'Greenland',
+          color: '#e0e8f0',
+          points: [
+            {lon: -70, lat: 83}, {lon: -65, lat: 82}, {lon: -60, lat: 81},
+            {lon: -55, lat: 80}, {lon: -50, lat: 79}, {lon: -45, lat: 78},
+            {lon: -40, lat: 77}, {lon: -35, lat: 76}, {lon: -30, lat: 74},
+            {lon: -25, lat: 72}, {lon: -20, lat: 70}, {lon: -18, lat: 68},
+            {lon: -20, lat: 66}, {lon: -25, lat: 65}, {lon: -30, lat: 63},
+            {lon: -35, lat: 62}, {lon: -40, lat: 61}, {lon: -45, lat: 60},
+            {lon: -50, lat: 60}, {lon: -55, lat: 62}, {lon: -60, lat: 64},
+            {lon: -65, lat: 66}, {lon: -68, lat: 68}, {lon: -70, lat: 70},
+            {lon: -72, lat: 72}, {lon: -73, lat: 74}, {lon: -72, lat: 76},
+            {lon: -71, lat: 78}, {lon: -70, lat: 80}, {lon: -70, lat: 83}
+          ]
+        },
+        {
+          name: 'Iceland',
+          color: '#4a7c3a',
+          points: [
+            {lon: -24, lat: 66}, {lon: -22, lat: 66}, {lon: -20, lat: 65},
+            {lon: -18, lat: 64}, {lon: -16, lat: 63}, {lon: -14, lat: 64},
+            {lon: -13, lat: 65}, {lon: -15, lat: 66}, {lon: -18, lat: 66},
+            {lon: -20, lat: 66}, {lon: -22, lat: 66}
+          ]
+        },
+        {
+          name: 'Kamchatka',
+          color: '#4a7c3a',
+          points: [
+            {lon: 156, lat: 56}, {lon: 159, lat: 54}, {lon: 162, lat: 52},
+            {lon: 165, lat: 50}, {lon: 168, lat: 48}, {lon: 170, lat: 46},
+            {lon: 172, lat: 44}, {lon: 174, lat: 42}, {lon: 176, lat: 40},
+            {lon: 175, lat: 38}, {lon: 172, lat: 36}, {lon: 169, lat: 38},
+            {lon: 166, lat: 40}, {lon: 163, lat: 42}, {lon: 160, lat: 44},
+            {lon: 157, lat: 46}, {lon: 155, lat: 48}, {lon: 154, lat: 50},
+            {lon: 155, lat: 52}, {lon: 156, lat: 54}
+          ]
+        },
+        {
+          name: 'Taiwan',
+          color: '#4a7c3a',
+          points: [
+            {lon: 120, lat: 25}, {lon: 121, lat: 24}, {lon: 122, lat: 23},
+            {lon: 121, lat: 22}, {lon: 120, lat: 23}, {lon: 120, lat: 24}
+          ]
+        },
+        {
+          name: 'Sri Lanka',
+          color: '#3d6b2e',
+          points: [
+            {lon: 79, lat: 7}, {lon: 80, lat: 6}, {lon: 81, lat: 5},
+            {lon: 80, lat: 4}, {lon: 79, lat: 5}, {lon: 79, lat: 6}
+          ]
+        },
+        {
+          name: 'Cuba',
+          color: '#3d6b2e',
+          points: [
+            {lon: -85, lat: 23}, {lon: -82, lat: 22}, {lon: -79, lat: 21},
+            {lon: -76, lat: 20}, {lon: -74, lat: 19}, {lon: -73, lat: 20},
+            {lon: -75, lat: 21}, {lon: -78, lat: 22}, {lon: -81, lat: 23}
+          ]
+        },
+        {
+          name: 'Hispaniola',
+          color: '#3d6b2e',
+          points: [
+            {lon: -74, lat: 20}, {lon: -72, lat: 19}, {lon: -70, lat: 18},
+            {lon: -68, lat: 17}, {lon: -69, lat: 18}, {lon: -71, lat: 19},
+            {lon: -73, lat: 20}
           ]
         }
       ];
