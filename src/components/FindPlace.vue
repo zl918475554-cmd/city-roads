@@ -1,9 +1,5 @@
 <template>
 <div class='find-place' :class='{centered: boxInTheMiddle }'>
-  <div v-if='boxInTheMiddle'>
-    <h3 class='site-header'>city roads</h3>
-    <p class='description'>This website renders every single road within a city</p>
-  </div>
   <form v-on:submit.prevent="onSubmit" class='search-box'>
       <input class='query-input' v-model='enteredInput' type='text' placeholder='Enter a city name to start' ref='input'>
       <a type='submit' class='search-submit' href='#' @click.prevent='onSubmit' v-if='enteredInput && !hideInput'>{{mainActionText}}</a>
@@ -476,8 +472,9 @@ input {
   position: absolute;
   display: flex;
   flex-direction: column;
-  top: 8px;
+  top: 16px;
   left: 50%;
+  z-index: 10;
 
   transform: translateX(-50%) translateY(0);
   transition-timing-function: ease-out;
@@ -486,9 +483,9 @@ input {
 }
 
 .find-place.centered {
-  top: 50%;
+  top: 16px;
   left: 50%;
-  transform: translateX(-50%) translateY(-143px);
+  transform: translateX(-50%) translateY(0);
 }
 .load-padding {
   padding-left: 16px;

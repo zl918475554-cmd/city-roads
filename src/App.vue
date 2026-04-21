@@ -1,4 +1,5 @@
 <template>
+  <globe-3d v-if='!placeFound'></globe-3d>
   <find-place v-if='!placeFound' @loaded='onGridLoaded'></find-place>
   <div id="app">
     <div v-if='placeFound'>
@@ -76,6 +77,7 @@
 
 <script>
 import FindPlace from './components/FindPlace.vue';
+import Globe3D from './components/Globe3D.vue';
 import LoadingIcon from './components/LoadingIcon.vue';
 import EditableLabel from './components/EditableLabel.vue';
 import ColorPicker from './components/ColorPicker.vue';
@@ -102,6 +104,7 @@ export default {
   name: 'App',
   components: {
     FindPlace,
+    Globe3D,
     LoadingIcon,
     EditableLabel,
     ColorPicker
