@@ -1,11 +1,16 @@
 <template>
-  <find-place v-if='!placeFound' @loaded='onGridLoaded'></find-place>
-  <div id="app">
-    <div v-if='placeFound'>
+  <globe v-if='!placeFound'></globe>
+  <div class="top-search-bar" :class='{ "search-bar-fixed": placeFound }'>
+    <find-place v-if='!placeFound' @loaded='onGridLoaded'></find-place>
+    <div v-if='placeFound' class='top-controls'>
       <div class='controls'>
         <a href="#" class='print-button' @click.prevent='toggleSettings'>Customize...</a>
         <a href="#" class='try-another' @click.prevent='startOver'>Try another city</a>
       </div>
+    </div>
+  </div>
+  <div id="app">
+    <div v-if='placeFound'>
       <div v-if='showSettings' class='print-window'>
         <h3>Display</h3>
         <div class='row'>
@@ -77,6 +82,7 @@
 <script>
 import FindPlace from './components/FindPlace.vue';
 import LoadingIcon from './components/LoadingIcon.vue';
+import Globe from './components/Globe.vue';
 import EditableLabel from './components/EditableLabel.vue';
 import ColorPicker from './components/ColorPicker.vue';
 import createScene from './lib/createScene.js';
@@ -104,7 +110,8 @@ export default {
     FindPlace,
     LoadingIcon,
     EditableLabel,
-    ColorPicker
+    ColorPicker,
+    Globe
   },
   data() {
     return {
@@ -296,6 +303,27 @@ function recordOpenClick(link) {
 
 <style lang='stylus'>
 @import('./vars.styl');
+
+.top-search-bar {
+  position: absolute;
+  top: 20px;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  padding: 0 20px;
+}
+
+.top-search-bar.search-bar-fixed {
+  top: 8px;
+  padding: 0;
+}
+
+.top-controls {
+  display: flex;
+  justify-content: center;
+}
 
 #app {
   margin: 8px;
