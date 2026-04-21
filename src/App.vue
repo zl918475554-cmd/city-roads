@@ -1,8 +1,8 @@
 <template>
   <globe-3d v-if='!placeFound'></globe-3d>
   <find-place v-if='!placeFound' @loaded='onGridLoaded'></find-place>
-  <div id="app">
-    <div v-if='placeFound'>
+  <div id="app" v-if='placeFound'>
+    <div>
       <div class='controls'>
         <a href="#" class='print-button' @click.prevent='toggleSettings'>Customize...</a>
         <a href="#" class='try-another' @click.prevent='startOver'>Try another city</a>
