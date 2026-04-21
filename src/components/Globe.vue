@@ -10,6 +10,11 @@ export default {
   name: 'Globe',
   data() {
     return {
+      rotationSpeed: 0.0005
+    };
+  },
+  mounted() {
+    this._three = {
       scene: null,
       camera: null,
       renderer: null,
@@ -19,25 +24,29 @@ export default {
       cityLights: null,
       stars: null,
       animationId: null,
-      controls: null,
-      rotationSpeed: 0.0005
+      controls: null
     };
-  },
-  mounted() {
-    this.initGlobe();
-    this.animate();
-    window.addEventListener('resize', this.onWindowResize);
+    
+    this._initGlobe();
+    this._startAnimation();
+    this._onResize = this._handleResize.bind(this);
+    window.addEventListener('resize', this._onResize);
   },
   beforeUnmount() {
-    window.removeEventListener('resize', this.onWindowResize);
-    if (this.animationId) {
-      cancelAnimationFrame(this.animationId);
+    window.removeEventListener('resize', this._onResize);
+    
+    if (this._three && this._three.animationId) {
+      cancelAnimationFrame(this._three.animationId);
+      this._three.animationId = null;
     }
-    if (this.renderer) {
-      this.renderer.dispose();
+    
+    if (this._three && this._three.renderer) {
+      this._three.renderer.dispose();
+      this._three.renderer = null;
     }
-    if (this.scene) {
-      this.scene.traverse((object) => {
+    
+    if (this._three && this._three.scene) {
+      this._three.scene.traverse((object) => {
         if (object.geometry) object.geometry.dispose();
         if (object.material) {
           if (Array.isArray(object.material)) {
@@ -47,48 +56,53 @@ export default {
           }
         }
       });
+      this._three.scene = null;
     }
+    
+    this._three = null;
   },
   methods: {
-    initGlobe() {
+    _initGlobe() {
       const container = this.$refs.globeContainer;
+      const three = this._three;
       
-      this.scene = new THREE.Scene();
+      three.scene = new THREE.Scene();
       
       const aspect = container.clientWidth / container.clientHeight;
-      this.camera = new THREE.PerspectiveCamera(45, aspect, 0.1, 1000);
-      this.camera.position.z = 3;
+      three.camera = new THREE.PerspectiveCamera(45, aspect, 0.1, 1000);
+      three.camera.position.z = 3;
       
-      this.renderer = new THREE.WebGLRenderer({
+      three.renderer = new THREE.WebGLRenderer({
         antialias: true,
         alpha: true
       });
-      this.renderer.setSize(container.clientWidth, container.clientHeight);
-      this.renderer.setPixelRatio(window.devicePixelRatio);
-      this.renderer.outputColorSpace = THREE.SRGBColorSpace;
-      container.appendChild(this.renderer.domElement);
+      three.renderer.setSize(container.clientWidth, container.clientHeight);
+      three.renderer.setPixelRatio(window.devicePixelRatio);
+      three.renderer.outputColorSpace = THREE.SRGBColorSpace;
+      container.appendChild(three.renderer.domElement);
       
-      this.controls = new OrbitControls(this.camera, this.renderer.domElement);
-      this.controls.enableDamping = true;
-      this.controls.dampingFactor = 0.05;
-      this.controls.enableZoom = true;
-      this.controls.minDistance = 1.5;
-      this.controls.maxDistance = 8;
-      this.controls.autoRotate = false;
+      three.controls = new OrbitControls(three.camera, three.renderer.domElement);
+      three.controls.enableDamping = true;
+      three.controls.dampingFactor = 0.05;
+      three.controls.enableZoom = true;
+      three.controls.minDistance = 1.5;
+      three.controls.maxDistance = 8;
+      three.controls.autoRotate = false;
       
-      this.createStars();
-      this.createEarth();
-      this.createAtmosphere();
+      this._createStars();
+      this._createEarth();
+      this._createAtmosphere();
       
       const sunLight = new THREE.DirectionalLight(0xffffff, 1.2);
       sunLight.position.set(5, 3, 5);
-      this.scene.add(sunLight);
+      three.scene.add(sunLight);
       
       const ambientLight = new THREE.AmbientLight(0x404040, 0.3);
-      this.scene.add(ambientLight);
+      three.scene.add(ambientLight);
     },
     
-    createStars() {
+    _createStars() {
+      const three = this._three;
       const starGeometry = new THREE.BufferGeometry();
       const starVertices = [];
       const starColors = [];
@@ -113,14 +127,15 @@ export default {
         opacity: 0.8
       });
       
-      this.stars = new THREE.Points(starGeometry, starMaterial);
-      this.scene.add(this.stars);
+      three.stars = new THREE.Points(starGeometry, starMaterial);
+      three.scene.add(three.stars);
     },
     
-    createEarth() {
+    _createEarth() {
+      const three = this._three;
       const earthGeometry = new THREE.SphereGeometry(1, 64, 64);
       
-      const earthCanvas = this.createEarthTexture();
+      const earthCanvas = this._createEarthTexture();
       const earthTexture = new THREE.CanvasTexture(earthCanvas);
       
       const earthMaterial = new THREE.MeshPhongMaterial({
@@ -130,15 +145,15 @@ export default {
         shininess: 0.1
       });
       
-      this.earth = new THREE.Mesh(earthGeometry, earthMaterial);
-      this.earth.rotation.y = -Math.PI / 2;
-      this.scene.add(this.earth);
+      three.earth = new THREE.Mesh(earthGeometry, earthMaterial);
+      three.earth.rotation.y = -Math.PI / 2;
+      three.scene.add(three.earth);
       
-      this.createNightSide();
-      this.createCityLights();
+      this._createNightSide();
+      this._createCityLights();
     },
     
-    createEarthTexture() {
+    _createEarthTexture() {
       const canvas = document.createElement('canvas');
       const width = 2048;
       const height = 1024;
@@ -155,7 +170,7 @@ export default {
       ctx.fillStyle = gradient;
       ctx.fillRect(0, 0, width, height);
       
-      const continents = this.getContinentsPath(width, height);
+      const continents = this._getContinentsPath(width, height);
       ctx.fillStyle = '#5d7a3d';
       ctx.fill(continents);
       
@@ -163,12 +178,12 @@ export default {
       ctx.lineWidth = 2;
       ctx.stroke(continents);
       
-      this.addTerrainDetails(ctx, width, height);
+      this._addTerrainDetails(ctx, width, height);
       
       return canvas;
     },
     
-    getContinentsPath(width, height) {
+    _getContinentsPath(width, height) {
       const path = new Path2D();
       
       const toX = lon => (lon + 180) * width / 360;
@@ -382,7 +397,7 @@ export default {
       return path;
     },
     
-    addTerrainDetails(ctx, width, height) {
+    _addTerrainDetails(ctx, width, height) {
       ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
       
       for (let i = 0; i < 500; i++) {
@@ -407,10 +422,11 @@ export default {
       }
     },
     
-    createNightSide() {
+    _createNightSide() {
+      const three = this._three;
       const nightGeometry = new THREE.SphereGeometry(1.001, 64, 64);
       
-      const nightCanvas = this.createNightTexture();
+      const nightCanvas = this._createNightTexture();
       const nightTexture = new THREE.CanvasTexture(nightCanvas);
       
       const nightMaterial = new THREE.MeshBasicMaterial({
@@ -420,12 +436,12 @@ export default {
         side: THREE.FrontSide
       });
       
-      this.nightSide = new THREE.Mesh(nightGeometry, nightMaterial);
-      this.nightSide.rotation.y = -Math.PI / 2;
-      this.scene.add(this.nightSide);
+      three.nightSide = new THREE.Mesh(nightGeometry, nightMaterial);
+      three.nightSide.rotation.y = -Math.PI / 2;
+      three.scene.add(three.nightSide);
     },
     
-    createNightTexture() {
+    _createNightTexture() {
       const canvas = document.createElement('canvas');
       const width = 2048;
       const height = 1024;
@@ -436,7 +452,7 @@ export default {
       ctx.fillStyle = 'rgba(0, 0, 30, 0.9)';
       ctx.fillRect(0, 0, width, height);
       
-      const cities = this.getCityLocations(width, height);
+      const cities = this._getCityLocations(width, height);
       
       cities.forEach(city => {
         const intensity = city.population / 20;
@@ -470,7 +486,7 @@ export default {
       return canvas;
     },
     
-    getCityLocations(width, height) {
+    _getCityLocations(width, height) {
       const toX = lon => (lon + 180) * width / 360;
       const toY = lat => (90 - lat) * height / 180;
       
@@ -529,7 +545,8 @@ export default {
       ];
     },
     
-    createCityLights() {
+    _createCityLights() {
+      const three = this._three;
       const lightGeometry = new THREE.BufferGeometry();
       const lightPositions = [];
       const lightColors = [];
@@ -610,12 +627,13 @@ export default {
         blending: THREE.AdditiveBlending
       });
       
-      this.cityLights = new THREE.Points(lightGeometry, lightMaterial);
-      this.cityLights.rotation.y = -Math.PI / 2;
-      this.scene.add(this.cityLights);
+      three.cityLights = new THREE.Points(lightGeometry, lightMaterial);
+      three.cityLights.rotation.y = -Math.PI / 2;
+      three.scene.add(three.cityLights);
     },
     
-    createAtmosphere() {
+    _createAtmosphere() {
+      const three = this._three;
       const atmosphereGeometry = new THREE.SphereGeometry(1.02, 64, 64);
       
       const atmosphereMaterial = new THREE.ShaderMaterial({
@@ -638,58 +656,68 @@ export default {
         transparent: true
       });
       
-      this.atmosphere = new THREE.Mesh(atmosphereGeometry, atmosphereMaterial);
-      this.scene.add(this.atmosphere);
+      three.atmosphere = new THREE.Mesh(atmosphereGeometry, atmosphereMaterial);
+      three.scene.add(three.atmosphere);
     },
     
-    updateDayNightCycle() {
-      if (!this.earth || !this.nightSide) return;
+    _updateDayNightCycle() {
+      const three = this._three;
+      if (!three.earth || !three.nightSide) return;
       
-      const rotation = this.earth.rotation.y;
+      const rotation = three.earth.rotation.y;
       const dayNightOffset = Math.PI / 2;
       const nightRotation = rotation + dayNightOffset;
       
-      this.nightSide.rotation.y = nightRotation;
+      three.nightSide.rotation.y = nightRotation;
       
       const nightOpacity = 0.7 + 0.1 * Math.sin(Date.now() * 0.001);
-      if (this.nightSide.material) {
-        this.nightSide.material.opacity = nightOpacity;
+      if (three.nightSide.material) {
+        three.nightSide.material.opacity = nightOpacity;
       }
     },
     
-    animate() {
-      this.animationId = requestAnimationFrame(() => this.animate());
+    _startAnimation() {
+      const animate = () => {
+        if (!this._three) return;
+        
+        this._three.animationId = requestAnimationFrame(animate);
+        
+        const three = this._three;
+        
+        if (three.earth) {
+          three.earth.rotation.y += this.rotationSpeed;
+        }
+        if (three.nightSide) {
+          three.nightSide.rotation.y += this.rotationSpeed;
+        }
+        if (three.cityLights) {
+          three.cityLights.rotation.y += this.rotationSpeed;
+        }
+        
+        this._updateDayNightCycle();
+        
+        if (three.controls) {
+          three.controls.update();
+        }
+        
+        if (three.renderer && three.scene && three.camera) {
+          three.renderer.render(three.scene, three.camera);
+        }
+      };
       
-      if (this.earth) {
-        this.earth.rotation.y += this.rotationSpeed;
-      }
-      if (this.nightSide) {
-        this.nightSide.rotation.y += this.rotationSpeed;
-      }
-      if (this.cityLights) {
-        this.cityLights.rotation.y += this.rotationSpeed;
-      }
-      
-      this.updateDayNightCycle();
-      
-      if (this.controls) {
-        this.controls.update();
-      }
-      
-      if (this.renderer && this.scene && this.camera) {
-        this.renderer.render(this.scene, this.camera);
-      }
+      animate();
     },
     
-    onWindowResize() {
+    _handleResize() {
       const container = this.$refs.globeContainer;
-      if (!container || !this.camera || !this.renderer) return;
+      const three = this._three;
+      if (!container || !three || !three.camera || !three.renderer) return;
       
       const aspect = container.clientWidth / container.clientHeight;
-      this.camera.aspect = aspect;
-      this.camera.updateProjectionMatrix();
+      three.camera.aspect = aspect;
+      three.camera.updateProjectionMatrix();
       
-      this.renderer.setSize(container.clientWidth, container.clientHeight);
+      three.renderer.setSize(container.clientWidth, container.clientHeight);
     }
   }
 };
